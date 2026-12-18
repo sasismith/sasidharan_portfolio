@@ -123,9 +123,9 @@
 
       <!-- Right CTA Button -->
       <div>
-        <a href="#contact" data-nav-target="contact" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-[#161616] text-[14.5px] font-medium text-[#161616] hover:bg-[#161616] hover:text-white transition-all duration-200">
+        <a href="#contact" data-nav-target="contact" class="inline-flex items-center gap-1 sm:gap-1.5 px-3.5 py-1.5 sm:px-6 sm:py-2.5 rounded-full border border-[#161616] text-[12px] sm:text-[14.5px] font-medium text-[#161616] whitespace-nowrap shrink-0 hover:bg-[#161616] hover:text-white transition-all duration-200">
           <span>Let's talk</span>
-          <svg class="w-3.5 h-3.5 stroke-[2.2] stroke-current fill-none -mr-0.5" viewBox="0 0 24 24">
+          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.2] stroke-current fill-none -mr-0.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </a>
@@ -202,8 +202,55 @@
   <section id="disciplines" class="w-full bg-white py-12 sm:py-20 lg:py-24 border-t border-[#EDEDF0]">
     <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
       
-      <!-- Sticky Notes Interactive Banner Container -->
-      <div class="relative w-full max-w-[1240px] mx-auto select-none">
+      <!-- Mobile View Sticky Notes Interactive Collage (Matches attached 2-row mobile layout) -->
+      <div class="block md:hidden relative w-full max-w-[520px] mx-auto select-none">
+        <img
+          src="assets/images/sticky-notes-mobile.jpg"
+          alt="Sasidharan's creative disciplines: Game art, Concept art, illustrations, icons, Art, Story Board"
+          class="w-full h-auto block select-none pointer-events-none"
+        />
+
+        <!-- Mobile Clickable Note Hotspots -->
+        <a
+          href="game-art.html"
+          aria-label="View Game Art showcase"
+          class="absolute cursor-pointer z-30 block"
+          style="left: 8%; top: 4%; width: 31%; height: 34%;"
+        ></a>
+        <a
+          href="game-art.html"
+          aria-label="View Concept Art showcase"
+          class="absolute cursor-pointer z-40 block"
+          style="left: 34%; top: 27%; width: 25%; height: 34%;"
+        ></a>
+        <a
+          href="illustrations.html"
+          aria-label="View Illustrations showcase"
+          class="absolute cursor-pointer z-30 block"
+          style="left: 56%; top: 14%; width: 28%; height: 34%;"
+        ></a>
+        <a
+          href="illustrations.html#icons"
+          aria-label="View Icons showcase"
+          class="absolute cursor-pointer z-30 block"
+          style="left: 9%; top: 40%; width: 29%; height: 38%;"
+        ></a>
+        <a
+          href="game-art.html#painting"
+          aria-label="View Art and Painting showcase"
+          class="absolute cursor-pointer z-30 block"
+          style="left: 42%; top: 58%; width: 25%; height: 34%;"
+        ></a>
+        <a
+          href="storyboard.html"
+          aria-label="View Story Board showcase"
+          class="absolute cursor-pointer z-30 block"
+          style="left: 69%; top: 47%; width: 27%; height: 36%;"
+        ></a>
+      </div>
+
+      <!-- Sticky Notes Interactive Banner Container (Desktop & Tablet) -->
+      <div class="hidden md:block relative w-full max-w-[1240px] mx-auto select-none">
         
         <!-- Active Banner Image (Swaps immediately on hover with zero delay, pure black text & minimal grey shadow) -->
         <img 
@@ -365,55 +412,55 @@
       </div>
 
       <!-- Bottom Row: Rounded Lime Stats Card -->
-      <div id="about-stats-card" class="w-full bg-[#D9F263] rounded-[28px] sm:rounded-[36px] p-8 sm:p-12 lg:p-14">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div id="about-stats-card" class="w-full bg-[#D9F263] rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 lg:p-12 xl:p-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 xl:gap-12 items-start">
           
           <!-- Card Left Column: Tagline & Headline -->
           <div class="md:col-span-5 flex flex-col justify-start">
             <span class="text-[10.5px] sm:text-[11px] font-bold tracking-[0.14em] text-[#161616] uppercase mb-2.5">
               A LITTLE ABOUT ME
             </span>
-            <h3 class="text-[32px] sm:text-[38px] lg:text-[42px] font-bold tracking-[0.02em] leading-[1.08] text-[#161616]">
+            <h3 class="text-[32px] sm:text-[36px] lg:text-[40px] xl:text-[42px] font-bold tracking-[0.02em] leading-[1.08] text-[#161616]">
               Art with a<br>clear Purpose.
             </h3>
           </div>
 
           <!-- Card Right Column: Mission statement & 3 Stats -->
-          <div class="md:col-span-7 flex flex-col justify-between h-full pt-1">
-            <p class="text-[15px] sm:text-[16.5px] font-semibold text-[#161616] leading-[1.6] mb-8 sm:mb-10 max-w-[620px]">
-              From scalable digital asset libraries to expressive illustrated worlds,I<br class="hidden sm:inline">
+          <div class="md:col-span-7 flex flex-col justify-between h-full pt-1 min-w-0">
+            <p class="text-[15px] sm:text-[16px] xl:text-[16.5px] font-semibold text-[#161616] leading-[1.6] mb-8 sm:mb-10 max-w-[620px]">
+              From scalable digital asset libraries to expressive illustrated worlds,I<br class="hidden xl:inline">
               bring care to the craft and clarity to the details.
             </p>
             
             <!-- 3 Stat Metrics Columns -->
-            <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-2">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:gap-6 xl:gap-8 pt-2">
               <!-- Metric 1 -->
-              <div>
-                <div id="stat-num-1" class="text-[30px] sm:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
+              <div class="min-w-0">
+                <div id="stat-num-1" class="text-[28px] sm:text-[32px] lg:text-[34px] xl:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
                   0k+
                 </div>
-                <div class="text-[10.5px] sm:text-[11px] font-medium text-[#161616] leading-tight whitespace-nowrap">
-                  illustrations &amp; UI assets
+                <div class="text-[9.5px] sm:text-[10px] lg:text-[10.5px] xl:text-[11px] font-medium text-[#161616] leading-[1.3] xl:leading-tight whitespace-normal xl:whitespace-nowrap">
+                  illustrations &amp;<br class="xl:hidden"> UI assets
                 </div>
               </div>
 
               <!-- Metric 2 -->
-              <div>
-                <div id="stat-num-2" class="text-[30px] sm:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
+              <div class="min-w-0">
+                <div id="stat-num-2" class="text-[28px] sm:text-[32px] lg:text-[34px] xl:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
                   0k+
                 </div>
-                <div class="text-[10.5px] sm:text-[11px] font-medium text-[#161616] leading-tight whitespace-nowrap">
-                  SVG icons maintained
+                <div class="text-[9.5px] sm:text-[10px] lg:text-[10.5px] xl:text-[11px] font-medium text-[#161616] leading-[1.3] xl:leading-tight whitespace-normal xl:whitespace-nowrap">
+                  SVG icons<br class="xl:hidden"> maintained
                 </div>
               </div>
 
               <!-- Metric 3 -->
-              <div>
-                <div id="stat-num-3" class="text-[30px] sm:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
+              <div class="min-w-0">
+                <div id="stat-num-3" class="text-[28px] sm:text-[32px] lg:text-[34px] xl:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
                   0%
                 </div>
-                <div class="text-[10.5px] sm:text-[11px] font-medium text-[#161616] leading-tight whitespace-nowrap">
-                  faster production via templates
+                <div class="text-[9.5px] sm:text-[10px] lg:text-[10.5px] xl:text-[11px] font-medium text-[#161616] leading-[1.3] xl:leading-tight whitespace-normal xl:whitespace-nowrap">
+                  faster production<br class="xl:hidden"> via templates
                 </div>
               </div>
             </div>
@@ -1088,13 +1135,13 @@
   </section>
 
   <!-- ==================== SECTION 8: CONTACT / FOOTER (LAST SECTION) ==================== -->
-  <section id="contact" class="relative w-full bg-white overflow-hidden select-none min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] flex items-center">
+  <section id="contact" class="relative w-full bg-white overflow-hidden select-none min-h-0 lg:min-h-[480px] flex items-center">
     
     <!-- Main Container (Aligned to exact grid of My journey: max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12) -->
-    <div class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 py-12 sm:py-16 lg:py-20 flex flex-col lg:flex-row items-center justify-between relative gap-10 lg:gap-8">
+    <div class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 pt-10 pb-5 sm:pt-12 sm:pb-6 lg:py-20 flex flex-col lg:flex-row items-center justify-between relative gap-3 sm:gap-4 lg:gap-8">
       
       <!-- Left Column: Copy & Actions (Aligned like My journey) -->
-      <div class="w-full lg:w-auto lg:max-w-[560px] flex flex-col items-start justify-center text-left">
+      <div class="relative z-10 w-full lg:w-auto lg:max-w-[560px] flex flex-col items-start justify-center text-left">
         
         <!-- Eyebrow Tag -->
         <p class="text-[13px] sm:text-[14px] font-medium text-[#8E8E93] tracking-normal mb-3 sm:mb-4">
@@ -1112,12 +1159,12 @@
           I’d love to hear about it.
         </p>
 
-        <!-- Pill Action Buttons (Increased Text & Prominent Badge Size) -->
-        <div class="flex flex-wrap gap-2.5 sm:gap-3 items-center">
+        <!-- Pill Action Buttons (2x2 Grid on Mobile, Single Row on Tablet/Desktop) -->
+        <div class="grid grid-cols-2 w-full max-w-[280px] sm:max-w-none sm:w-auto sm:flex sm:flex-wrap gap-2.5 sm:gap-3 items-center">
           <a 
             id="contact-email-link"
             href="contact.html" 
-            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase select-none hover:border-black hover:text-black transition-colors duration-150"
+            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase whitespace-nowrap select-none hover:border-black hover:text-black transition-colors duration-150"
           >
             EMAIL ME
           </a>
@@ -1125,7 +1172,7 @@
             href="https://www.behance.net/sasismith46" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase select-none hover:border-black hover:text-black transition-colors duration-150"
+            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase whitespace-nowrap select-none hover:border-black hover:text-black transition-colors duration-150"
           >
             BEHANCE
           </a>
@@ -1133,7 +1180,7 @@
             href="https://www.linkedin.com/in/sasi-dharan-2146651b4/" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase select-none hover:border-black hover:text-black transition-colors duration-150"
+            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase whitespace-nowrap select-none hover:border-black hover:text-black transition-colors duration-150"
           >
             LINKEDIN
           </a>
@@ -1141,7 +1188,7 @@
             href="https://chromachambers.etsy.com/" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase select-none hover:border-black hover:text-black transition-colors duration-150"
+            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase whitespace-nowrap select-none hover:border-black hover:text-black transition-colors duration-150"
           >
             SHOP
           </a>
@@ -1149,8 +1196,8 @@
 
       </div>
 
-      <!-- Right Column: Pencil & Drawing Illustration (Increased Size) -->
-      <div class="w-full lg:w-auto flex justify-center lg:justify-end items-center">
+      <!-- Right Column: Pencil & Drawing Illustration (Trimmed empty PNG whitespace on mobile & tablet view) -->
+      <div class="w-full lg:w-auto flex justify-center lg:justify-end items-center -mt-12 -mb-20 md:-mt-16 md:-mb-24 lg:my-0 pointer-events-none">
         <div class="w-full max-w-[380px] sm:max-w-[440px] md:max-w-[480px] lg:w-[480px] xl:w-[540px]">
           <img 
             src="assets/images/contact-illustration.png" 
@@ -1165,7 +1212,17 @@
   </section>
   <style>
     #spider-container {
-      left: 42%;
+      left: 84%;
+    }
+    @media (min-width: 640px) {
+      #spider-container {
+        left: 6%;
+      }
+    }
+    @media (min-width: 768px) {
+      #spider-container {
+        left: 52%;
+      }
     }
     @media (min-width: 1024px) {
       #spider-container {
@@ -1326,8 +1383,11 @@
         requestAnimationFrame(runLegSwingLoop);
       }
 
-      // Calculate target resting position of spider aligned with reference gap between About and CONTACT
+      // Calculate target resting position of spider: top-left open space on mobile stacked layout, gap between About and CONTACT on md+
       function getSpiderTargetY() {
+        if (window.innerWidth < 768) {
+          return window.innerWidth >= 640 ? 116 : 96;
+        }
         const aboutLink = document.getElementById('nav-link-about');
         const contactLink = document.getElementById('nav-link-contact');
         if (aboutLink && contactLink) {
@@ -1340,7 +1400,7 @@
             return target;
           }
         }
-        return window.innerWidth >= 1024 ? 154 : (window.innerWidth >= 640 ? 128 : 102);
+        return window.innerWidth >= 1024 ? 154 : 128;
       }
 
       function cleanUpListeners() {
