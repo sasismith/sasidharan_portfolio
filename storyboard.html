@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story Board · SASIDHARAN</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abel&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            abel: ['"Abel"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #161616;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    #storyboard-gallery-wrap.is-pointer-active,
+    #sb2-gallery-wrap.is-pointer-active {
+      cursor: none;
+    }
+
+    #storyboard-cursor-arrow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 48px;
+      height: 35px;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 0.16s ease;
+      will-change: transform, opacity;
+    }
+
+    #storyboard-cursor-arrow svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideInFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(42px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-42px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .sb-enter-next {
+      animation: slideInFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .sb-enter-prev {
+      animation: slideInFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Menu Drawer Navigation Hover Animation (matching Section 7 of index.html) */
+    .menu-nav-arrow {
+      position: absolute;
+      left: 0;
+      top: 0.24em;
+      width: 0.76em;
+      height: 0.56em;
+      opacity: 0;
+      transform: translateX(-0.35em);
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .menu-nav-label {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .menu-nav-item:hover .menu-nav-arrow,
+    .menu-nav-item:focus-visible .menu-nav-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .menu-nav-item:hover .menu-nav-label,
+    .menu-nav-item:focus-visible .menu-nav-label {
+      opacity: 0.7;
+      transform: translateX(1.05em);
+    }
+  </style>
+</head>
+
+<body class="bg-white min-h-screen selection:bg-[#FA5D38] selection:text-white">
+
+  <!-- Full-Screen Navigation Overlay (#D8F45B matching Section 7 & attached layout) -->
+  <div id="sb-menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation"
+    class="fixed inset-0 z-[80] bg-[#D8F45B] overflow-y-auto flex flex-col justify-between opacity-0 pointer-events-none transition-opacity duration-300 ease-out select-none">
+    <!-- Close Button (Black scalloped badge with white X, shifted 50px left) -->
+    <button id="sb-menu-close" type="button" aria-label="Close navigation menu"
+      class="absolute top-5 right-[66px] sm:top-7 sm:right-[74px] lg:right-[82px] z-[90] w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)]">
+      <svg class="w-full h-full block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g fill="#161616">
+          <rect x="11" y="11" width="42" height="42" />
+          <circle cx="11" cy="11" r="8.5" />
+          <circle cx="25" cy="11" r="8.5" />
+          <circle cx="39" cy="11" r="8.5" />
+          <circle cx="53" cy="11" r="8.5" />
+          <circle cx="11" cy="25" r="8.5" />
+          <circle cx="53" cy="25" r="8.5" />
+          <circle cx="11" cy="39" r="8.5" />
+          <circle cx="53" cy="39" r="8.5" />
+          <circle cx="11" cy="53" r="8.5" />
+          <circle cx="25" cy="53" r="8.5" />
+          <circle cx="39" cy="53" r="8.5" />
+          <circle cx="53" cy="53" r="8.5" />
+        </g>
+        <path d="M22 22L42 42M42 22L22 42" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square" />
+      </svg>
+    </button>
+
+    <!-- Main 2-Column Content (Illustration Left + Menu Links Right) -->
+    <div
+      class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 py-12 flex-1 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-12">
+
+      <!-- Left Column: Attached Illustration -->
+      <div class="w-full md:w-[48%] flex justify-center md:justify-start items-center">
+        <div class="w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[500px]">
+          <img src="assets/images/storyboard-menu-illustration.png" alt="Sketchbook doorway illustration"
+            class="w-full h-auto block select-none pointer-events-none" />
+        </div>
+      </div>
+
+      <!-- Right Column: Navigation Links (All Uppercase) -->
+      <div class="w-full md:w-[46%] flex flex-col items-start justify-center md:pl-8 lg:pl-12">
+        <nav class="flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
+          <a href="index.html#disciplines"
+            class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616"
+                d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+            </svg>
+            <span class="menu-nav-label inline-block">
+              <span>WORK</span>
+              <span class="block w-[105%] h-[2px] bg-[#161616] mt-1.5 sm:mt-2 rounded-full"></span>
+            </span>
+          </a>
+
+          <a href="index.html#about"
+            class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616"
+                d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+            </svg>
+            <span class="menu-nav-label inline-block">ABOUT</span>
+          </a>
+
+          <a href="index.html#contact"
+            class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616"
+                d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+            </svg>
+            <span class="menu-nav-label inline-block">CONTACT</span>
+          </a>
+
+          <a href="index.html#journey"
+            class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616"
+                d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+            </svg>
+            <span class="menu-nav-label inline-block">CAREERS</span>
+          </a>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="w-full bg-white pb-6 sm:pb-10 lg:pb-[3.8vw]">
+
+    <!-- Back Arrow (Top Right) -->
+    <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 pt-5 sm:pt-7 flex justify-end">
+      <a href="index.html#disciplines" aria-label="Back to portfolio"
+        class="inline-flex items-center justify-center text-[#161616] hover:text-[#FA5D38] transition-colors duration-150">
+        <svg class="w-7 h-5 sm:w-8 sm:h-6 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+          <path fill="currentColor"
+            d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Header Title & Brush Row (Centered work-page container matching illustrations.html & game-art.html) -->
+    <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6 lg:pt-[2.8vw]">
+      <div class="w-full flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-[5%]">
+
+        <!-- Left Editorial Title & Subtitle -->
+        <div class="w-full md:w-auto shrink-0 text-left">
+          <h1
+            class="font-light text-[#161616] text-[26px] sm:text-[30px] md:text-[clamp(20px,2.45vw,38px)] leading-[1.16] tracking-[-0.015em]">
+            Storyboards<br>
+            for<br>
+            film,motiongraphics,<br>
+            advertisment,anima<br>
+            tion
+          </h1>
+          <p
+            class="mt-2.5 sm:mt-3 text-[13px] md:text-[clamp(11px,1.05vw,16px)] font-normal text-[#6E6E76] leading-snug tracking-[0.005em]">
+            Storyboards and story development
+          </p>
+        </div>
+
+        <!-- Brush Graphic Header (Orange Vector-orange.png) -->
+        <div class="w-[82%] sm:w-[74%] md:w-[58%] max-w-[780px] md:ml-auto">
+          <img src="assets/images/storyboard/Vector-orange.png" alt="Story Board brush stroke"
+            class="w-full h-auto block select-none pointer-events-none" />
+        </div>
+
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ==================== STORY BOARD GALLERY ==================== -->
+  <main class="w-full bg-white pb-10 sm:pb-16 lg:pb-20 relative">
+
+    <!-- Sticky Menu Button Rail (Positioned cleanly in right margin while content stays center-aligned) -->
+    <div class="absolute inset-0 pointer-events-none z-30">
+      <button id="sb-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="sb-menu-overlay"
+        class="sticky top-5 ml-auto mr-3 sm:mr-5 lg:mr-3 xl:mr-12 pointer-events-auto w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)]">
+        <svg class="w-full h-full block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <g fill="#161616">
+            <rect x="11" y="11" width="42" height="42" />
+            <circle cx="11" cy="11" r="8.5" />
+            <circle cx="25" cy="11" r="8.5" />
+            <circle cx="39" cy="11" r="8.5" />
+            <circle cx="53" cy="11" r="8.5" />
+            <circle cx="11" cy="25" r="8.5" />
+            <circle cx="53" cy="25" r="8.5" />
+            <circle cx="11" cy="39" r="8.5" />
+            <circle cx="53" cy="39" r="8.5" />
+            <circle cx="11" cy="53" r="8.5" />
+            <circle cx="25" cy="53" r="8.5" />
+            <circle cx="39" cy="53" r="8.5" />
+            <circle cx="53" cy="53" r="8.5" />
+          </g>
+          <path d="M19 23.5H45M19 32H45M19 40.5H45" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Single-Image Sequential Storyboard Stage (Left/Right Click with Attached Arrow, symmetrically centered) -->
+    <div id="storyboard-gallery-wrap" class="w-full relative">
+
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div id="storyboard-stage" tabindex="0" role="region"
+          aria-label="Storyboard image viewer. Click left side for previous, right side for next."
+          class="relative w-full block overflow-x-hidden select-none outline-none">
+          <!-- Active Storyboard Image (Normalized artwork width across all sheets, natural proportional height) -->
+          <img id="storyboard-active-img" src="assets/images/storyboard/a40.png" alt="Storyboard sequence a40"
+            style="width: 122.85%; max-width: none; margin-left: -11.79%;"
+            class="h-auto block select-none pointer-events-none" />
+
+          <!-- Touch / Fallback Left & Right Controls (hidden on fine-pointer hover where cursor arrow is active) -->
+          <button id="storyboard-prev-btn" type="button" aria-label="Previous storyboard"
+            class="md:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/80 rounded-full shadow-sm">
+            <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616"
+                d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+            </svg>
+          </button>
+          <button id="storyboard-next-btn" type="button" aria-label="Next storyboard"
+            class="md:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/80 rounded-full shadow-sm">
+            <svg class="w-6 h-4" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616"
+                d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Cursor-Following Attached Arrow -->
+    <div id="storyboard-cursor-arrow" aria-hidden="true">
+      <svg id="storyboard-cursor-svg" viewBox="0 0 264 194" fill="none">
+        <path fill="#161616"
+          d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+      </svg>
+    </div>
+
+    <!-- ==================== SECTION 2: CORE CONCEPT IDEA (SEPARATE SCROLLING STORYBOARD SECTION) ==================== -->
+    <section aria-label="Core concept idea storyboard" class="w-full mt-12 sm:mt-16 lg:mt-20 pt-10 sm:pt-14 lg:pt-16 border-t border-[#EDEDF0]">
+      <!-- Abel Typography Copy Block -->
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 mb-10 sm:mb-14 lg:mb-16 font-abel text-[#161616]">
+        <h2 class="text-[32px] sm:text-[40px] lg:text-[46px] font-normal tracking-[-0.01em] leading-[1.15] mb-4 sm:mb-5">
+          Core concept idea
+        </h2>
+
+        <p class="max-w-[660px] text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.72] text-[#27272A]">
+          This illustration i used a flat futuristic vector style with clean gradients and minimal details combining natural growth (the plant) with digital elements (chip and circuitry). The color scheme is built around deep blues and bright cyan gradients, giving a technological and innovative feel, while glowing accents emphasize energy and transformation. It easily conveys the idea of growth reference i used RRD logo its tech based firm that’s why i used futuristic and sci-fi based concept i hope you like my concept of idea
+        </p>
+
+        <div class="mt-8 sm:mt-10 max-w-[740px] text-[14px] sm:text-[15.5px] lg:text-[16.5px] leading-[1.75] text-[#27272A]">
+          <p class="m-0">Script:</p>
+          <p class="m-0">Every great idea starts small. But with the right support, it grows into something extraordinary.</p>
+          <p class="m-0">At BrightPath Solutions, we help businesses turn sparks of inspiration into real success.</p>
+          <p class="m-0">We offer customized solution and consultation to your needs and problems.</p>
+          <p class="m-0">Let’s build the future, together.</p>
+        </div>
+      </div>
+
+      <!-- Single-Image Sequential Storyboard Stage 2 (Centered exact same width as Section 1) -->
+      <div id="sb2-gallery-wrap" class="w-full relative">
+        <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+          <div id="sb2-stage" tabindex="0" role="region"
+            aria-label="Core concept idea storyboard viewer. Click left side for previous, right side for next."
+            class="relative w-full block overflow-hidden select-none outline-none">
+            <img id="sb2-active-img" src="assets/images/storyboard-section2/Frame%202%2010.png"
+              alt="Core concept idea storyboard frame 1"
+              class="w-full h-auto block select-none pointer-events-none" />
+
+            <!-- Touch / Fallback Controls -->
+            <button id="sb2-prev-btn" type="button" aria-label="Previous storyboard frame"
+              class="md:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm">
+              <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+                <path fill="#161616"
+                  d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+              </svg>
+            </button>
+            <button id="sb2-next-btn" type="button" aria-label="Next storyboard frame"
+              class="md:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm">
+              <svg class="w-6 h-4" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+                <path fill="#161616"
+                  d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation: Next Work Button Only -->
+    <nav aria-label="Storyboard page navigation"
+      class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 mt-10 sm:mt-14 lg:mt-16 pt-6 sm:pt-8 border-t border-[#EDEDF0] flex items-center justify-end">
+      <a href="game-art.html" aria-label="Next work"
+        class="inline-flex items-center gap-3 text-[20px] sm:text-[24px] lg:text-[26px] font-semibold leading-none text-[#161616] hover:text-[#2563EB] transition-colors duration-150">
+        <span>Next work</span>
+        <svg class="w-7 h-5 sm:w-8 sm:h-6 shrink-0" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+          <path fill="currentColor"
+            d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
+        </svg>
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+      (function () {
+        const slides = [
+          { src: 'assets/images/storyboard/a40.png', alt: 'Storyboard sequence a40', l: 0.096, r: 0.910 },
+          { src: 'assets/images/storyboard/a42.png', alt: 'Storyboard sequence a42', l: 0.029, r: 0.964 },
+          { src: 'assets/images/storyboard/a43.png', alt: 'Storyboard sequence a43', l: 0.015, r: 0.984 },
+          { src: 'assets/images/storyboard/a41.png', alt: 'Storyboard sequence a41', l: 0.012, r: 0.987 },
+          { src: 'assets/images/storyboard/WhatsApp%20Image%202023-04-29%20at%2011.32.49%20AM%201.png', alt: 'Storyboard page 1 - JAN 26 2015', l: 0, r: 1 },
+          { src: 'assets/images/storyboard/page%202%20copy%20(1)%202.png', alt: 'Storyboard page 2 - frames 11 to 20', l: 0, r: 1 },
+          { src: 'assets/images/storyboard/2-1.png', alt: 'Storyboard page 3 - camp sequence', l: 0, r: 1 },
+          { src: 'assets/images/storyboard/1947.png', alt: 'Storyboard page 4 - 1947 sequence', l: 0, r: 1 },
+          { src: 'assets/images/storyboard/1.png', alt: 'Commercial storyboard sheet 1', l: 0.026, r: 0.970 },
+          { src: 'assets/images/storyboard/2.png', alt: 'Commercial storyboard sheet 2', l: 0.028, r: 0.957 },
+          { src: 'assets/images/storyboard/3.png', alt: 'Commercial storyboard sheet 3', l: 0.028, r: 0.970 },
+          { src: 'assets/images/storyboard/4.png', alt: 'Commercial storyboard sheet 4', l: 0.029, r: 0.972 },
+          { src: 'assets/images/storyboard/5.png', alt: 'Commercial storyboard sheet 5', l: 0.028, r: 0.957 },
+          { src: 'assets/images/storyboard/7.png', alt: 'Shot breakdown storyboard 1 to 6', l: 0.006, r: 0.985 },
+          { src: 'assets/images/storyboard/8.png', alt: 'Shot breakdown storyboard 7 to 12', l: 0.003, r: 0.985 },
+          { src: 'assets/images/storyboard/9.png', alt: 'Shot breakdown storyboard 13 to 18', l: 0.004, r: 0.985 }
+        ];
+
+        // Preload all storyboard slides for instant switching
+        slides.forEach(s => {
+          const img = new Image();
+          img.src = s.src;
+        });
+
+        const galleryWrap = document.getElementById('storyboard-gallery-wrap');
+        const stage = document.getElementById('storyboard-stage');
+        const activeImg = document.getElementById('storyboard-active-img');
+        const cursorArrow = document.getElementById('storyboard-cursor-arrow');
+        const cursorSvg = document.getElementById('storyboard-cursor-svg');
+        const prevBtn = document.getElementById('storyboard-prev-btn');
+        const nextBtn = document.getElementById('storyboard-next-btn');
+
+        if (!galleryWrap || !stage || !activeImg) return;
+
+        let currentIndex = 0;
+        let currentDir = 'next';
+
+        function applySlideBounds(slide) {
+          const span = slide.r - slide.l;
+          activeImg.style.width = (100 / span).toFixed(2) + '%';
+          activeImg.style.maxWidth = 'none';
+          activeImg.style.marginLeft = (-(slide.l / span) * 100).toFixed(2) + '%';
+        }
+
+        function showSlide(nextIndex, direction) {
+          currentIndex = (nextIndex + slides.length) % slides.length;
+          const slide = slides[currentIndex];
+
+          activeImg.classList.remove('sb-enter-next', 'sb-enter-prev');
+          void activeImg.offsetWidth;
+          applySlideBounds(slide);
+          activeImg.src = slide.src;
+          activeImg.alt = slide.alt;
+          activeImg.classList.add(direction === 'prev' ? 'sb-enter-prev' : 'sb-enter-next');
+        }
+
+        // Desktop cursor-following directional arrow across full gallery width (including outside image sides)
+        galleryWrap.addEventListener('mousemove', (e) => {
+          if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+          if (e.target.closest('button, a')) {
+            galleryWrap.classList.remove('is-pointer-active');
+            if (cursorArrow) cursorArrow.style.opacity = '0';
+            return;
+          }
+          const rect = stage.getBoundingClientRect();
+          const isLeft = e.clientX < (rect.left + rect.width / 2);
+          currentDir = isLeft ? 'prev' : 'next';
+
+          galleryWrap.classList.add('is-pointer-active');
+          if (cursorArrow && cursorSvg) {
+            cursorArrow.style.opacity = '1';
+            cursorArrow.style.transform = `translate3d(${e.clientX - 24}px, ${e.clientY - 17}px, 0)`;
+            cursorSvg.style.transform = isLeft ? 'scaleX(-1)' : 'scaleX(1)';
+          }
+        });
+
+        galleryWrap.addEventListener('mouseleave', () => {
+          galleryWrap.classList.remove('is-pointer-active');
+          if (cursorArrow) {
+            cursorArrow.style.opacity = '0';
+          }
+        });
+
+        galleryWrap.addEventListener('click', (e) => {
+          if (e.target.closest('button, a')) return;
+          const rect = stage.getBoundingClientRect();
+          const isLeft = e.clientX < (rect.left + rect.width / 2);
+          const dir = isLeft ? 'prev' : 'next';
+          showSlide(currentIndex + (dir === 'next' ? 1 : -1), dir);
+        });
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showSlide(currentIndex - 1, 'prev');
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showSlide(currentIndex + 1, 'next');
+          });
+        }
+
+        stage.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            showSlide(currentIndex + 1, 'next');
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            showSlide(currentIndex - 1, 'prev');
+          }
+        });
+      })();
+
+    (function () {
+      const slides = [
+        { src: 'assets/images/storyboard-section2/Frame%202%2010.png', alt: 'Core concept idea frame 1: Falling glowing seed' },
+        { src: 'assets/images/storyboard-section2/Group%2021%201.png', alt: 'Core concept idea frame 2: Seed lands on surface' },
+        { src: 'assets/images/storyboard-section2/Frame%2024%201.png', alt: 'Core concept idea frame 3: Watering with support' },
+        { src: 'assets/images/storyboard-section2/Frame%2021%201.png', alt: 'Core concept idea frame 4: First leaves sprout' },
+        { src: 'assets/images/storyboard-section2/Frame%2023.png', alt: 'Core concept idea frame 5: Stem and glowing leaves grow' },
+        { src: 'assets/images/storyboard-section2/Frame%2025.png', alt: 'Core concept idea frame 6: Full thriving futuristic plant' },
+        { src: 'assets/images/storyboard-section2/Frame%2036.png', alt: 'Core concept idea frame 7: Plant rooted in microchip circuitry' },
+        { src: 'assets/images/storyboard-section2/Frame%2026.png', alt: 'Core concept idea frame 8: Digital chip and circuit pathways' },
+        { src: 'assets/images/storyboard-section2/Frame%2027.png', alt: 'Core concept idea frame 9: Logo spotlight' },
+        { src: 'assets/images/storyboard-section2/Frame%2028.png', alt: 'Core concept idea frame 10: Interactive selection' },
+        { src: 'assets/images/storyboard-section2/Frame%2029.png', alt: 'Core concept idea frame 11: Forward action click' },
+        { src: 'assets/images/storyboard-section2/Frame%2030.png', alt: 'Core concept idea frame 12: Real success achievement' },
+        { src: 'assets/images/storyboard-section2/Frame%2031.png', alt: 'Core concept idea frame 13: Team and business support' },
+        { src: 'assets/images/storyboard-section2/Frame%2032.png', alt: 'Core concept idea frame 14: Growth chart metric' },
+        { src: 'assets/images/storyboard-section2/Frame%2044.png', alt: 'Core concept idea frame 15: Customized consultation' },
+        { src: 'assets/images/storyboard-section2/Frame%2035.png', alt: 'Core concept idea frame 16: Building partnership together' },
+        { src: 'assets/images/storyboard-section2/Frame%2033.png', alt: 'Core concept idea frame 17: Let us build the future together' }
+      ];
+
+      slides.forEach(s => {
+        const img = new Image();
+        img.src = s.src;
+      });
+
+      const galleryWrap = document.getElementById('sb2-gallery-wrap');
+      const stage = document.getElementById('sb2-stage');
+      const activeImg = document.getElementById('sb2-active-img');
+      const cursorArrow = document.getElementById('storyboard-cursor-arrow');
+      const cursorSvg = document.getElementById('storyboard-cursor-svg');
+      const prevBtn = document.getElementById('sb2-prev-btn');
+      const nextBtn = document.getElementById('sb2-next-btn');
+
+      if (!galleryWrap || !stage || !activeImg) return;
+
+      let currentIndex = 0;
+
+      function showSlide(nextIndex, direction) {
+        currentIndex = (nextIndex + slides.length) % slides.length;
+        const slide = slides[currentIndex];
+        activeImg.classList.remove('sb-enter-next', 'sb-enter-prev');
+        void activeImg.offsetWidth;
+        activeImg.src = slide.src;
+        activeImg.alt = slide.alt;
+        activeImg.classList.add(direction === 'prev' ? 'sb-enter-prev' : 'sb-enter-next');
+      }
+
+      galleryWrap.addEventListener('mousemove', (e) => {
+        if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+        if (e.target.closest('button, a')) {
+          galleryWrap.classList.remove('is-pointer-active');
+          if (cursorArrow) cursorArrow.style.opacity = '0';
+          return;
+        }
+        const rect = stage.getBoundingClientRect();
+        const isLeft = e.clientX < (rect.left + rect.width / 2);
+        galleryWrap.classList.add('is-pointer-active');
+        if (cursorArrow && cursorSvg) {
+          cursorArrow.style.opacity = '1';
+          cursorArrow.style.transform = `translate3d(${e.clientX - 24}px, ${e.clientY - 17}px, 0)`;
+          cursorSvg.style.transform = isLeft ? 'scaleX(-1)' : 'scaleX(1)';
+        }
+      });
+
+      galleryWrap.addEventListener('mouseleave', () => {
+        galleryWrap.classList.remove('is-pointer-active');
+        if (cursorArrow) cursorArrow.style.opacity = '0';
+      });
+
+      galleryWrap.addEventListener('click', (e) => {
+        if (e.target.closest('button, a')) return;
+        const rect = stage.getBoundingClientRect();
+        const isLeft = e.clientX < (rect.left + rect.width / 2);
+        const dir = isLeft ? 'prev' : 'next';
+        showSlide(currentIndex + (dir === 'next' ? 1 : -1), dir);
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showSlide(currentIndex - 1, 'prev');
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showSlide(currentIndex + 1, 'next');
+        });
+      }
+
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          showSlide(currentIndex + 1, 'next');
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showSlide(currentIndex - 1, 'prev');
+        }
+      });
+    })();
+
+    (function () {
+      const toggleBtn = document.getElementById('sb-menu-toggle');
+      const closeBtn = document.getElementById('sb-menu-close');
+      const overlay = document.getElementById('sb-menu-overlay');
+      const galleryWrap = document.getElementById('storyboard-gallery-wrap');
+      const galleryWrap2 = document.getElementById('sb2-gallery-wrap');
+      const cursorArrow = document.getElementById('storyboard-cursor-arrow');
+      if (!toggleBtn || !overlay) return;
+
+      let isOpen = false;
+
+      function setMenuOpen(open) {
+        isOpen = open;
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        if (open) {
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100', 'pointer-events-auto');
+          if (galleryWrap) galleryWrap.classList.remove('is-pointer-active');
+          if (galleryWrap2) galleryWrap2.classList.remove('is-pointer-active');
+          if (cursorArrow) cursorArrow.style.opacity = '0';
+          document.body.style.overflow = 'hidden';
+        } else {
+          overlay.classList.remove('opacity-100', 'pointer-events-auto');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          document.body.style.overflow = '';
+        }
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(true);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => setMenuOpen(false));
+      }
+
+      overlay.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) {
+          setMenuOpen(false);
+        }
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Illustrations · SASIDHARAN</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abel&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            abel: ['"Abel"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #161616;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Section 4 Cursor-Following Black Arrow (Matches storyboard.html) */
+    #sec4-carousel-wrap.is-pointer-active {
+      cursor: none;
+    }
+
+    #sec4-cursor-arrow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 48px;
+      height: 35px;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 0.16s ease;
+      will-change: transform, opacity;
+    }
+
+    #sec4-cursor-arrow svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes ilSlideInFromRight {
+      0% { opacity: 0; transform: translateX(42px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes ilSlideInFromLeft {
+      0% { opacity: 0; transform: translateX(-42px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .il-enter-next {
+      animation: ilSlideInFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .il-enter-prev {
+      animation: ilSlideInFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Section 6: Great For Desktop (All white tilted cards on #101018 dark layout matching reference) */
+    #desktop-showcase {
+      background-color: #101018;
+    }
+
+    #desktop-showcase .desktop-heading {
+      color: #D7F45A;
+    }
+
+    /* Section 9: Interactive Feature Cards (Default active card switches dynamically on hover) */
+    .wp-feature-card {
+      border-radius: 14px;
+      padding: 24px 26px;
+      background-color: transparent;
+      border: 1px solid transparent;
+      box-shadow: none;
+      transition: background-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+
+    .wp-feature-card.is-active,
+    .wp-feature-card:hover,
+    .wp-feature-card:focus-visible {
+      background-color: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.04);
+      box-shadow: 0 18px 42px -10px rgba(15, 23, 42, 0.11), 0 4px 14px -2px rgba(15, 23, 42, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .wp-feature-badge {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s ease;
+    }
+
+    .wp-feature-badge .wp-icon-active {
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .wp-feature-card.is-active .wp-feature-badge,
+    .wp-feature-card:hover .wp-feature-badge,
+    .wp-feature-card:focus-visible .wp-feature-badge {
+      transform: scale(1.04);
+    }
+
+    .wp-feature-card.is-active .wp-feature-badge .wp-icon-active,
+    .wp-feature-card:hover .wp-feature-badge .wp-icon-active,
+    .wp-feature-card:focus-visible .wp-feature-badge .wp-icon-active {
+      opacity: 1;
+    }
+
+    /* Section 11: Horizontally Scrolling Icons Track */
+    @keyframes iconsHorizontalScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .icons-horizontal-track {
+      display: flex;
+      width: max-content;
+      animation: iconsHorizontalScroll 32s linear infinite;
+      will-change: transform;
+    }
+
+    .icons-scroll-viewport:hover .icons-horizontal-track {
+      animation-play-state: paused;
+    }
+
+    /* Menu Drawer Navigation Hover Animation (matching storyboard.html) */
+    .menu-nav-arrow {
+      position: absolute;
+      left: 0;
+      top: 0.24em;
+      width: 0.76em;
+      height: 0.56em;
+      opacity: 0;
+      transform: translateX(-0.35em);
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .menu-nav-label {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .menu-nav-item:hover .menu-nav-arrow,
+    .menu-nav-item:focus-visible .menu-nav-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .menu-nav-item:hover .menu-nav-label,
+    .menu-nav-item:focus-visible .menu-nav-label {
+      opacity: 0.7;
+      transform: translateX(1.05em);
+    }
+
+    /* Section 2 Spider Thread Descent & Continuous Swing (matching index.html Section 7) */
+    @keyframes spiderPendulumSwing {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2.8deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-2.8deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes spiderBodyTilt {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(3.8deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-3.8deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .spider-swinging {
+      animation: spiderPendulumSwing 3.4s ease-in-out infinite !important;
+      transform-origin: top center !important;
+    }
+
+    .spider-swinging #il-spider-body {
+      animation: spiderBodyTilt 3.4s ease-in-out infinite !important;
+      transform-origin: top center !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#161616] selection:bg-[#D7F45A] selection:text-[#161616]">
+
+  <!-- Full-Screen Navigation Overlay (#FA5D38 orange bg with #D8F45B green icon & illustration) -->
+  <div
+    id="il-menu-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    class="fixed inset-0 z-[80] bg-[#FA5D38] overflow-y-auto flex flex-col justify-between opacity-0 pointer-events-none transition-opacity duration-300 ease-out select-none"
+  >
+    <!-- Close Button (Green scalloped badge with dark X) -->
+    <button
+      id="il-menu-close"
+      type="button"
+      aria-label="Close navigation menu"
+      class="absolute top-5 right-[66px] sm:top-7 sm:right-[74px] lg:right-[82px] z-[90] w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+    >
+      <svg class="w-full h-full block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g fill="#D8F45B">
+          <rect x="11" y="11" width="42" height="42"/>
+          <circle cx="11" cy="11" r="8.5"/><circle cx="25" cy="11" r="8.5"/><circle cx="39" cy="11" r="8.5"/><circle cx="53" cy="11" r="8.5"/>
+          <circle cx="11" cy="25" r="8.5"/><circle cx="53" cy="25" r="8.5"/>
+          <circle cx="11" cy="39" r="8.5"/><circle cx="53" cy="39" r="8.5"/>
+          <circle cx="11" cy="53" r="8.5"/><circle cx="25" cy="53" r="8.5"/><circle cx="39" cy="53" r="8.5"/><circle cx="53" cy="53" r="8.5"/>
+        </g>
+        <path d="M22 22L42 42M42 22L22 42" stroke="#161616" stroke-width="2.6" stroke-linecap="square"/>
+      </svg>
+    </button>
+
+    <!-- Main 2-Column Content -->
+    <div class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 py-12 flex-1 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-12">
+      <div class="w-full md:w-[48%] flex justify-center md:justify-start items-center">
+        <div class="w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[500px]">
+          <img
+            src="assets/images/game-art/menu-illustration-green.png"
+            alt="Sketchbook doorway illustration"
+            class="w-full h-auto block select-none pointer-events-none"
+          />
+        </div>
+      </div>
+
+      <div class="w-full md:w-[46%] flex flex-col items-start justify-center md:pl-8 lg:pl-12">
+        <nav class="flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
+          <a href="index.html#disciplines" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">
+              <span>WORK</span>
+              <span class="block w-[105%] h-[2px] bg-[#161616] mt-1.5 sm:mt-2 rounded-full"></span>
+            </span>
+          </a>
+
+          <a href="index.html#about" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">ABOUT</span>
+          </a>
+
+          <a href="index.html#contact" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">CONTACT</span>
+          </a>
+
+          <a href="index.html#journey" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">CAREERS</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Overlay Bar (Back arrow + Menu Button matching portfolio structure) -->
+  <div class="relative w-full">
+    <a
+      href="index.html#disciplines"
+      aria-label="Back to portfolio"
+      class="absolute top-5 right-5 sm:top-6 sm:right-[120px] md:right-[180px] lg:right-[248px] z-40 inline-flex items-center justify-center text-[#161616] hover:text-[#2B59FF] transition-colors duration-150"
+    >
+      <svg class="w-7 h-5 sm:w-8 sm:h-6 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="w-full relative overflow-x-clip">
+
+    <!-- Sticky Menu Button Rail -->
+    <div class="absolute inset-0 pointer-events-none z-40">
+      <button
+        id="il-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="il-menu-overlay"
+        class="sticky top-[164px] ml-auto mr-[20px] sm:mr-[78px] md:mr-[142px] lg:mr-[224px] pointer-events-auto w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
+      >
+        <svg class="w-full h-full block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <g fill="#FA5D38">
+            <rect x="11" y="11" width="42" height="42"/>
+            <circle cx="11" cy="11" r="8.5"/><circle cx="25" cy="11" r="8.5"/><circle cx="39" cy="11" r="8.5"/><circle cx="53" cy="11" r="8.5"/>
+            <circle cx="11" cy="25" r="8.5"/><circle cx="53" cy="25" r="8.5"/>
+            <circle cx="11" cy="39" r="8.5"/><circle cx="53" cy="39" r="8.5"/>
+            <circle cx="11" cy="53" r="8.5"/><circle cx="25" cy="53" r="8.5"/><circle cx="39" cy="53" r="8.5"/><circle cx="53" cy="53" r="8.5"/>
+          </g>
+          <path d="M19 23.5H45M19 32H45M19 40.5H45" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Section 1: Expressive Line Character Figures Banner -->
+    <section aria-label="Expressive character gesture illustrations" class="w-full bg-[#F3F4EF] py-8 sm:py-12">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+        <img
+          src="assets/images/illustrations/First%203%20section/mobile%20view.png"
+          alt="Minimal red and blue gesture figure illustrations"
+          class="w-full h-auto block select-none"
+        />
+      </div>
+    </section>
+
+    <!-- Section 2: Art + Ai Hands Puzzle (Center aligned + animated hanging spider matching index.html) -->
+    <section id="art-ai-section" aria-label="Art and AI collaboration puzzle illustration" class="w-full bg-white pt-14 pb-7 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 relative overflow-hidden">
+      <!-- Live Animated Spider Rig -->
+      <div
+        id="il-spider-container"
+        class="absolute left-[9%] sm:left-[12%] lg:left-[13%] pointer-events-none select-none z-20 origin-top flex flex-col items-center"
+        style="top: 0;"
+      >
+        <div
+          id="il-spider-thread"
+          class="w-[1.2px] bg-[#161616]/55 origin-top mx-auto"
+          style="height: 0px;"
+        ></div>
+
+        <div id="il-spider-body" class="flex justify-center -mt-[1px] origin-top">
+          <svg
+            id="il-spider-svg"
+            viewBox="0 0 20 19"
+            class="w-[22px] lg:w-[26px] h-auto block overflow-visible select-none pointer-events-none drop-shadow-sm"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path class="spider-leg spider-leg-l1" d="M 7 4 C 5 0.5, 2 1, 1 3.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="spider-leg spider-leg-r1" d="M 13 4 C 15 0.5, 18 1, 19 3.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="spider-leg spider-leg-l2" d="M 6 6 C 2 4.5, 0 6.5, 0 9.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="spider-leg spider-leg-r2" d="M 14 6 C 18 4.5, 20 6.5, 20 9.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="spider-leg spider-leg-l3" d="M 6 8.5 C 1 9.5, 0.5 13, 2.5 15.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="spider-leg spider-leg-r3" d="M 14 8.5 C 19 9.5, 19.5 13, 17.5 15.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="spider-leg spider-leg-l4" d="M 7 10.5 C 4.5 13.5, 4.5 16.5, 6 18" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="spider-leg spider-leg-r4" d="M 13 10.5 C 15.5 13.5, 15.5 16.5, 14 18" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="10" cy="7.5" rx="4.2" ry="5.2" fill="#161616"/>
+            <circle cx="10" cy="3" r="2.2" fill="#161616"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="w-full px-4 sm:px-8 lg:px-12 flex justify-center">
+        <img
+          src="assets/images/illustrations/First%203%20section/art-ai-hands.png"
+          alt="Hands connecting red Art and green Ai puzzle pieces"
+          class="w-[86%] sm:w-[74%] lg:w-[66%] max-w-[1060px] mx-auto translate-x-[24px] sm:translate-x-[50px] h-auto block select-none"
+        />
+      </div>
+    </section>
+
+    <!-- Section 3: Spotify Genie (Larger + shifted 64px right matching layout) -->
+    <section aria-label="Spotify genie illustration" class="w-full bg-white pt-7 pb-14 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24">
+      <div class="w-full px-4 sm:px-8 lg:px-14 flex justify-start">
+        <div class="w-[88%] sm:w-[68%] lg:w-[54%] max-w-[920px] ml-6 sm:ml-[64px]">
+          <img
+            src="assets/images/illustrations/First%203%20section/1.png"
+            alt="Spotify genie coming out of earbuds case with Infinite wishes Infinite music text"
+            class="w-full h-auto block select-none"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Sequential Carousel with Black Cursor Arrow -->
+    <section id="sec4-carousel-wrap" aria-label="Minimal character and animal circular portraits" class="w-full bg-white pb-14 sm:pb-20 lg:pb-24 relative">
+      <div class="w-full flex justify-end">
+        <div
+          id="sec4-stage"
+          tabindex="0"
+          role="region"
+          aria-label="Portrait pair showcase. Click left for previous, right for next."
+          class="relative w-full sm:w-[72%] lg:w-[70%] bg-[#F3F4EF] overflow-hidden select-none outline-none"
+        >
+          <img
+            id="sec4-img"
+            src="assets/images/illustrations/4th%20section/Container.png"
+            alt="Minimal monochrome portraits with red headphones and earbuds"
+            class="w-full h-auto block select-none pointer-events-none"
+          />
+
+          <!-- Touch Fallback Controls -->
+          <button
+            id="sec4-prev-btn"
+            type="button"
+            aria-label="Previous illustration pair"
+            class="md:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm"
+          >
+            <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+          </button>
+          <button
+            id="sec4-next-btn"
+            type="button"
+            aria-label="Next illustration pair"
+            class="md:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm"
+          >
+            <svg class="w-6 h-4" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cursor-Following Black Arrow (Matches storyboard.html) -->
+      <div id="sec4-cursor-arrow" aria-hidden="true">
+        <svg id="sec4-cursor-svg" viewBox="0 0 264 194" fill="none">
+          <path
+            fill="#161616"
+            d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Section 5: Lime Green 4x3 Spot Illustration Grid (Zoomed) -->
+    <section aria-label="Product spot illustration library" class="w-full bg-[#D7F45A] relative py-16 sm:py-24 lg:py-28 overflow-hidden">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
+        <div class="max-w-[1080px] mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20127.png" alt="Doorway spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20124.png" alt="Book and shovel spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20125.png" alt="Butterfly net envelope spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20135.png" alt="Bear trap envelope spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20131.png" alt="Glass cloche mail spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20132.png" alt="Venus flytrap envelope spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20137.png" alt="Alert card spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20130.png" alt="Broken chain link spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20128.png" alt="Warning envelope spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20134.png" alt="Taped cursor bar spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20129.png" alt="Birdcage cursor spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+          <div class="bg-white rounded-[10px] aspect-square p-1.5 sm:p-2 flex items-center justify-center shadow-[0_2px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+            <img src="assets/images/illustrations/5th%20section/illustration%20136.png" alt="Padlock with leaves spot illustration" class="w-full h-full object-contain scale-[1.06] select-none" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Great For Desktop (Exact 2000x984 layout, 2-font heading: Bold + Abel, desktop/ folder cards) -->
+    <section
+      id="desktop-showcase"
+      aria-label="Great For Desktop showcase"
+      class="w-full bg-[#101018] overflow-hidden select-none"
+    >
+      <div class="w-full max-w-[1440px] mx-auto aspect-[2000/984] relative overflow-hidden bg-[#101018]">
+        <!-- Top-Left Heading (Bold "Great" + Abel "For Desktop" at measured bounds left 11.3%, top 7.4%) -->
+        <div class="absolute top-[7.4%] left-[11.3%] z-20 pointer-events-none">
+          <h2 class="desktop-heading text-left m-0">
+            <span class="block font-sans font-bold text-[clamp(18px,2.75vw,39px)] leading-[1.08] tracking-[-0.015em]">Great</span>
+            <span class="block font-abel font-normal text-[clamp(19px,2.95vw,42px)] leading-[1.12] tracking-[0.01em] mt-[2px]">For Desktop</span>
+          </h2>
+        </div>
+
+        <!-- Unified Diagonal Tilted 3-Row White Card Wall (-16.9deg matching 2000x984 reference) -->
+        <div class="absolute left-[50%] top-[51%] -translate-x-1/2 -translate-y-1/2 -rotate-[16.9deg] w-[86%] flex flex-col gap-[clamp(8px,1.25vw,18px)]">
+
+          <!-- Row 1: 4 White Cards (131, 134, 135, 124) -->
+          <div class="grid grid-cols-4 gap-[clamp(8px,1.15vw,17px)] -translate-x-[3%]">
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/illustration%20131.png" alt="Bear trap envelope illustration" class="w-[84%] h-[84%] object-contain select-none" />
+            </div>
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/illustration%20134.png" alt="Taped cursor bar illustration" class="w-[86%] h-[86%] object-contain select-none" />
+            </div>
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/illustration%20135.png" alt="Glass cloche security mail illustration" class="w-[84%] h-[84%] object-contain select-none" />
+            </div>
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/card-4-notebook.png" alt="Notebook and shovel illustration" class="w-[86%] h-[86%] object-contain select-none" />
+            </div>
+          </div>
+
+          <!-- Row 2: 4 White Cards (132, 127, Group 401, 60) -->
+          <div class="grid grid-cols-4 gap-[clamp(8px,1.15vw,17px)] translate-x-[5%]">
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/illustration%20132.png" alt="Venus flytrap mail illustration" class="w-[84%] h-[84%] object-contain select-none" />
+            </div>
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/illustration%20127.png" alt="Alert exclamation envelope illustration" class="w-[86%] h-[86%] object-contain select-none" />
+            </div>
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/Group%20401.png" alt="Trash scan magnifying glass illustration" class="w-[80%] h-[80%] object-contain select-none" />
+            </div>
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/illustration%2060.png" alt="Mousetrap envelope illustration" class="w-[82%] h-[82%] object-contain select-none" />
+            </div>
+          </div>
+
+          <!-- Row 3: 3 White Cards (Group 172, 210, Group 743) -->
+          <div class="grid grid-cols-4 gap-[clamp(8px,1.15vw,17px)] translate-x-[13%]">
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/card-9-padlock.png" alt="Padlock security illustration" class="w-[86%] h-[86%] object-contain select-none" />
+            </div>
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/illustration%20210.png" alt="Nest eggs envelope illustration" class="w-[84%] h-[84%] object-contain select-none" />
+            </div>
+            <div class="aspect-[16/9.6] bg-white rounded-[clamp(8px,0.9vw,14px)] p-[1.5%] flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+              <img src="assets/images/illustrations/desktop/Group%20743.png" alt="Phishing hook email illustration" class="w-[96%] h-[96%] object-contain select-none" />
+            </div>
+            <div class="pointer-events-none" aria-hidden="true"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Perfect For Mobile (Bold stroke frames + large illustrations + pill CTAs matching reference) -->
+    <section aria-label="Perfect For Mobile illustration screens" class="w-full bg-white pt-14 pb-7 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+        <h2 class="text-[26px] sm:text-[34px] lg:text-[40px] font-bold text-[#161616] text-center tracking-[-0.02em] mb-12 sm:mb-16 lg:mb-20">
+          Perfect For Mobile
+        </h2>
+
+        <div class="grid grid-cols-3 gap-5 sm:gap-9 lg:gap-14 items-end max-w-[940px] mx-auto pt-6 sm:pt-10">
+          <!-- Left Phone -->
+          <div class="rounded-[22px] sm:rounded-[34px] border-[3px] sm:border-[4.5px] lg:border-[5px] border-[#161616] bg-white px-1 sm:px-2 pt-5 sm:pt-8 pb-5 sm:pb-8 flex flex-col items-center justify-between aspect-[320/590]">
+            <div class="w-full flex-1 flex items-center justify-center">
+              <img
+                src="assets/images/illustrations/Perefect%20for%20mobiles/Content%20Overload%20%21.png"
+                alt="Content overload scale mobile screen"
+                class="w-[96%] aspect-square object-contain scale-[1.06] select-none"
+              />
+            </div>
+            <span class="mt-3 sm:mt-4 inline-flex items-center justify-center w-[72%] max-w-[175px] py-1.5 sm:py-2.5 rounded-full bg-[#F43F34] text-white text-[7px] sm:text-[9.5px] lg:text-[10.5px] font-bold tracking-[0.03em] uppercase whitespace-nowrap select-none">
+              CONTENT OVERLOAD !
+            </span>
+          </div>
+
+          <!-- Center Phone (Elevated higher matching reference image) -->
+          <div class="-translate-y-6 sm:-translate-y-11 rounded-[22px] sm:rounded-[34px] border-[3px] sm:border-[4.5px] lg:border-[5px] border-[#161616] bg-white px-1 sm:px-2 pt-5 sm:pt-8 pb-5 sm:pb-8 flex flex-col items-center justify-between aspect-[320/590]">
+            <div class="w-full flex-1 flex items-center justify-center">
+              <img
+                src="assets/images/illustrations/Perefect%20for%20mobiles/illustration%20114.png"
+                alt="Mail not sent butterfly net mobile screen"
+                class="w-[96%] aspect-square object-contain scale-[1.06] select-none"
+              />
+            </div>
+            <span class="mt-3 sm:mt-4 inline-flex items-center justify-center w-[72%] max-w-[175px] py-1.5 sm:py-2.5 rounded-full bg-[#F43F34] text-white text-[7px] sm:text-[9.5px] lg:text-[10.5px] font-bold tracking-[0.03em] uppercase whitespace-nowrap select-none">
+              MAIL NOT SENT
+            </span>
+          </div>
+
+          <!-- Right Phone -->
+          <div class="rounded-[22px] sm:rounded-[34px] border-[3px] sm:border-[4.5px] lg:border-[5px] border-[#161616] bg-white px-1 sm:px-2 pt-5 sm:pt-8 pb-5 sm:pb-8 flex flex-col items-center justify-between aspect-[320/590]">
+            <div class="w-full flex-1 flex items-center justify-center">
+              <img
+                src="assets/images/illustrations/Perefect%20for%20mobiles/illustration%20124.png"
+                alt="Contact not found notebook shovel mobile screen"
+                class="w-[96%] aspect-square object-contain scale-[1.06] select-none"
+              />
+            </div>
+            <span class="mt-3 sm:mt-4 inline-flex items-center justify-center w-[72%] max-w-[175px] py-1.5 sm:py-2.5 rounded-full bg-[#F43F34] text-white text-[7px] sm:text-[9.5px] lg:text-[10.5px] font-bold tracking-[0.03em] uppercase whitespace-nowrap select-none">
+              CONTACT NOT FOUND
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Multi-Device Mockups (Laptop + Tablet + Smartphone) -->
+    <section aria-label="In-product illustrations across desktop tablet and mobile" class="w-full bg-white pt-7 pb-7 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col gap-5 sm:gap-6">
+        <img
+          src="assets/images/illustrations/Desktop%2C%20mobile%2C%20tab%20view/Picture%20%E2%86%92%2010469736fa6d8eadc4e7c2df5b52fb05395534b4-1600x977.png.png"
+          alt="Perplexity 404 Not Found illustration on MacBook Pro mockup"
+          class="w-full h-auto block select-none"
+        />
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-start">
+          <div class="sm:col-span-7">
+            <img
+              src="assets/images/illustrations/Desktop%2C%20mobile%2C%20tab%20view/mux-player%20%E2%86%92%20media-theme%20%E2%86%92%20Region__part%28controller%29%20-%20video%20player.png"
+              alt="Perplexity Policy Violation illustration on tablet mockup"
+              class="w-full h-auto block select-none"
+            />
+          </div>
+          <div class="sm:col-span-5">
+            <img
+              src="assets/images/illustrations/Desktop%2C%20mobile%2C%20tab%20view/Group%20754.png"
+              alt="Perplexity Network Issue illustration on mobile mockup"
+              class="w-full h-auto block select-none"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Work Process + Hover Cards + Software Proficiency + Output -->
+    <section aria-label="Illustration work process and output" class="w-full bg-white pt-7 pb-7 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+
+        <!-- Title -->
+        <h2 class="text-[28px] sm:text-[34px] lg:text-[38px] font-bold text-[#1E2432] text-center tracking-[-0.02em] mb-8 sm:mb-10">
+          Work Process
+        </h2>
+
+        <!-- Reference Photo -->
+        <div class="flex flex-col items-center mb-10 sm:mb-12">
+          <h3 class="text-[18px] sm:text-[22px] font-bold text-[#1E2432] mb-5 sm:mb-6">Reference</h3>
+          <img
+            src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Reference.png"
+            alt="Nasturtium leaf and vibrant coral flower color reference"
+            class="w-full max-w-[660px] h-auto block rounded-[32px] select-none"
+          />
+        </div>
+
+        <!-- Color Code Swatches -->
+        <div class="flex flex-col items-center mb-16 sm:mb-24">
+          <h3 class="text-[18px] sm:text-[22px] font-bold text-[#1E2432] mb-5 sm:mb-6">Color Code</h3>
+          <div class="w-full max-w-[660px] py-4 sm:py-6 px-6 sm:px-10 flex flex-col items-center gap-6 sm:gap-7">
+            <div class="flex flex-wrap items-center justify-center gap-7 sm:gap-11">
+              <div class="flex flex-col items-center gap-2.5">
+                <span class="w-11 h-11 sm:w-[50px] sm:h-[50px] rounded-full bg-[#FF8F8F] border border-[#1E2432]/65"></span>
+                <span class="text-[10px] sm:text-[11px] font-medium text-[#161616] tracking-[0.01em] uppercase">FF8F8F</span>
+              </div>
+              <div class="flex flex-col items-center gap-2.5">
+                <span class="w-11 h-11 sm:w-[50px] sm:h-[50px] rounded-full bg-[#05D1C1] border border-[#1E2432]/65"></span>
+                <span class="text-[10px] sm:text-[11px] font-medium text-[#161616] tracking-[0.01em] uppercase">05D1C1</span>
+              </div>
+              <div class="flex flex-col items-center gap-2.5">
+                <span class="w-11 h-11 sm:w-[50px] sm:h-[50px] rounded-full bg-[#FF3B30] border border-[#1E2432]/65"></span>
+                <span class="text-[10px] sm:text-[11px] font-medium text-[#161616] tracking-[0.01em] uppercase">FF3B30</span>
+              </div>
+              <div class="flex flex-col items-center gap-2.5">
+                <span class="w-11 h-11 sm:w-[50px] sm:h-[50px] rounded-full bg-[#00B5AD] border border-[#1E2432]/65"></span>
+                <span class="text-[10px] sm:text-[11px] font-medium text-[#161616] tracking-[0.01em] uppercase">00B5AD</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-7 sm:gap-11">
+              <div class="flex flex-col items-center gap-2.5">
+                <span class="w-11 h-11 sm:w-[50px] sm:h-[50px] rounded-full bg-[#FFEE8D] border border-[#1E2432]/65"></span>
+                <span class="text-[10px] sm:text-[11px] font-medium text-[#161616] tracking-[0.01em] uppercase">FFEE8D</span>
+              </div>
+              <div class="flex flex-col items-center gap-2.5">
+                <span class="w-11 h-11 sm:w-[50px] sm:h-[50px] rounded-full bg-[#F3FAFF] border border-[#1E2432]/65"></span>
+                <span class="text-[10px] sm:text-[11px] font-medium text-[#161616] tracking-[0.01em] uppercase">F3FAFF</span>
+              </div>
+              <div class="flex flex-col items-center gap-2.5">
+                <span class="w-11 h-11 sm:w-[50px] sm:h-[50px] rounded-full bg-[#011931] border border-[#1E2432]/65"></span>
+                <span class="text-[10px] sm:text-[11px] font-medium text-[#161616] tracking-[0.01em] uppercase">011931</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Stages: Sketch, Line clean-up, Color -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-9 lg:gap-11 max-w-[1120px] mx-auto mb-16 sm:mb-24">
+          <!-- Stage 1 -->
+          <div class="flex flex-col">
+            <h4 class="text-[18px] sm:text-[21px] font-bold text-[#1E2432] text-center mb-5 sm:mb-6">Sketch</h4>
+            <div class="bg-[#F2F1EC] rounded-[32px] aspect-[4/4.6] px-3 sm:px-4 py-5 flex items-center justify-center overflow-hidden">
+              <img
+                src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/00.png"
+                alt="Rough concept sketch stage"
+                class="w-full h-auto rounded-[32px] object-contain select-none"
+              />
+            </div>
+            <div class="mt-4 sm:mt-5 flex flex-col gap-2">
+              <span class="block w-[78%] h-[6px] sm:h-[7px] rounded-full bg-[#C4C4C4]"></span>
+              <span class="block w-[48%] h-[6px] sm:h-[7px] rounded-full bg-[#C4C4C4]"></span>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="flex flex-col">
+            <h4 class="text-[18px] sm:text-[21px] font-bold text-[#1E2432] text-center mb-5 sm:mb-6">Line clean-up</h4>
+            <div class="bg-[#F2F1EC] rounded-[32px] aspect-[4/4.6] px-2 sm:px-3 py-5 flex items-center justify-center overflow-hidden">
+              <img
+                src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Group%2051.png"
+                alt="Clean vector line clean-up stage"
+                class="w-full h-auto rounded-[32px] object-contain select-none"
+              />
+            </div>
+            <div class="mt-4 sm:mt-5 flex flex-col gap-2">
+              <span class="block w-[78%] h-[6px] sm:h-[7px] rounded-full bg-[#C4C4C4]"></span>
+              <span class="block w-[48%] h-[6px] sm:h-[7px] rounded-full bg-[#C4C4C4]"></span>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="flex flex-col">
+            <h4 class="text-[18px] sm:text-[21px] font-bold text-[#1E2432] text-center mb-5 sm:mb-6">Color</h4>
+            <div class="bg-[#F2F1EC] rounded-[32px] aspect-[4/4.6] px-2 sm:px-3 py-5 flex items-center justify-center overflow-hidden">
+              <img
+                src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Group%2051-1.png"
+                alt="Final palette color stage"
+                class="w-full h-auto rounded-[32px] object-contain select-none"
+              />
+            </div>
+            <div class="mt-4 sm:mt-5 flex flex-col gap-2">
+              <span class="block w-[78%] h-[6px] sm:h-[7px] rounded-full bg-[#C4C4C4]"></span>
+              <span class="block w-[48%] h-[6px] sm:h-[7px] rounded-full bg-[#C4C4C4]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2x2 Interactive Feature Cards (Hover / Focus elevates card and activates icon, reverting to without-bg state when pointer leaves) -->
+        <div id="wp-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 lg:gap-12 max-w-[820px] mx-auto mb-14 sm:mb-20 lg:mb-24">
+          <div class="wp-feature-card cursor-pointer" tabindex="0">
+            <div class="wp-feature-badge w-11 h-11 sm:w-[46px] sm:h-[46px] rounded-[10px] mb-5">
+              <img
+                src="assets/images/illustrations/work-process/icon-research.png"
+                alt=""
+                aria-hidden="true"
+                class="wp-icon-idle w-full h-full object-contain block select-none"
+              />
+              <img
+                src="assets/images/illustrations/work-process/icon-research-active.png"
+                alt=""
+                aria-hidden="true"
+                class="wp-icon-active absolute inset-0 w-full h-full object-contain block select-none"
+              />
+            </div>
+            <h4 class="text-[15px] sm:text-[16px] font-bold text-[#161616] mb-2">1. Research</h4>
+            <p class="text-[12px] sm:text-[13px] leading-[1.6] text-[#6B7280] m-0">
+              Understand the brief, explore ideas, and gather visual inspiration to build a strong creative direction.
+            </p>
+          </div>
+
+          <div class="wp-feature-card cursor-pointer" tabindex="0">
+            <div class="wp-feature-badge w-11 h-11 sm:w-[46px] sm:h-[46px] rounded-[10px] mb-5">
+              <img
+                src="assets/images/illustrations/work-process/icon-analyze.png"
+                alt=""
+                aria-hidden="true"
+                class="wp-icon-idle w-full h-full object-contain block select-none"
+              />
+              <img
+                src="assets/images/illustrations/work-process/icon-analyze-active.png"
+                alt=""
+                aria-hidden="true"
+                class="wp-icon-active absolute inset-0 w-full h-full object-contain block select-none"
+              />
+            </div>
+            <h4 class="text-[15px] sm:text-[16px] font-bold text-[#161616] mb-2">2. Analyze</h4>
+            <p class="text-[12px] sm:text-[13px] leading-[1.6] text-[#6B7280] m-0">
+              Study concepts, styles, and visual elements to create meaningful and engaging illustrations.
+            </p>
+          </div>
+
+          <div class="wp-feature-card cursor-pointer" tabindex="0">
+            <div class="wp-feature-badge w-11 h-11 sm:w-[46px] sm:h-[46px] rounded-[10px] mb-5">
+              <img
+                src="assets/images/illustrations/work-process/icon-design.png"
+                alt=""
+                aria-hidden="true"
+                class="wp-icon-idle w-full h-full object-contain block select-none"
+              />
+              <img
+                src="assets/images/illustrations/work-process/icon-design-active.png"
+                alt=""
+                aria-hidden="true"
+                class="wp-icon-active absolute inset-0 w-full h-full object-contain block select-none"
+              />
+            </div>
+            <h4 class="text-[15px] sm:text-[16px] font-bold text-[#161616] mb-2">3. Design</h4>
+            <p class="text-[12px] sm:text-[13px] leading-[1.6] text-[#6B7280] m-0">
+              Transform creative ideas into unique illustrations with thoughtful details, colours, and composition.
+            </p>
+          </div>
+
+          <div class="wp-feature-card cursor-pointer" tabindex="0">
+            <div class="wp-feature-badge w-11 h-11 sm:w-[46px] sm:h-[46px] rounded-[10px] mb-5">
+              <img
+                src="assets/images/illustrations/work-process/icon-launch.png"
+                alt=""
+                aria-hidden="true"
+                class="wp-icon-idle w-full h-full object-contain block select-none"
+              />
+              <img
+                src="assets/images/illustrations/work-process/icon-launch-active.png"
+                alt=""
+                aria-hidden="true"
+                class="wp-icon-active absolute inset-0 w-full h-full object-contain block select-none"
+              />
+            </div>
+            <h4 class="text-[15px] sm:text-[16px] font-bold text-[#161616] mb-2">4. Launch</h4>
+            <p class="text-[12px] sm:text-[13px] leading-[1.6] text-[#6B7280] m-0">
+              Deliver polished, high-quality illustrations that communicate ideas and bring creative visions to life.
+            </p>
+          </div>
+        </div>
+
+        <!-- Software Proficiency -->
+        <div class="flex flex-col items-center text-center mb-14 sm:mb-20 lg:mb-24">
+          <h3 class="text-[24px] sm:text-[30px] lg:text-[34px] font-bold text-[#1E2432] tracking-[-0.02em] mb-3">
+            Software Proficiency
+          </h3>
+          <p class="text-[13px] sm:text-[15px] text-[#9CA3AF] max-w-[480px] mb-9 sm:mb-12 leading-relaxed">
+            Core creative tools for concept sketching, vector craftsmanship, UI systems, and motion.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 lg:gap-12">
+            <img
+              src="assets/images/illustrations/software-logos/ps.png"
+              alt="Adobe Photoshop"
+              title="Adobe Photoshop"
+              class="w-14 h-14 sm:w-[72px] sm:h-[72px] lg:w-[82px] lg:h-[82px] object-contain block select-none"
+            />
+            <img
+              src="assets/images/illustrations/software-logos/ai.png"
+              alt="Adobe Illustrator"
+              title="Adobe Illustrator"
+              class="w-14 h-14 sm:w-[72px] sm:h-[72px] lg:w-[82px] lg:h-[82px] object-contain block select-none"
+            />
+            <img
+              src="assets/images/illustrations/software-logos/an.png"
+              alt="Adobe Animate"
+              title="Adobe Animate"
+              class="w-14 h-14 sm:w-[72px] sm:h-[72px] lg:w-[82px] lg:h-[82px] object-contain block select-none"
+            />
+            <img
+              src="assets/images/illustrations/software-logos/figma.png"
+              alt="Figma"
+              title="Figma"
+              class="w-[50px] h-[50px] sm:w-[64px] sm:h-[64px] lg:w-[72px] lg:h-[72px] object-contain block select-none"
+            />
+            <img
+              src="assets/images/illustrations/software-logos/pt.png"
+              alt="Substance 3D Painter"
+              title="Substance 3D Painter"
+              class="w-14 h-14 sm:w-[72px] sm:h-[72px] lg:w-[82px] lg:h-[82px] object-contain block select-none"
+            />
+            <img
+              src="assets/images/illustrations/software-logos/procreate.png"
+              alt="Procreate"
+              title="Procreate"
+              class="w-14 h-14 sm:w-[72px] sm:h-[72px] lg:w-[82px] lg:h-[82px] object-contain block select-none"
+            />
+          </div>
+        </div>
+
+        <!-- Output (6 Alternating Rows) -->
+        <div class="flex flex-col items-center">
+          <h3 class="text-[22px] sm:text-[28px] font-bold text-[#1E2432] text-center mb-12 sm:mb-14">Output</h3>
+
+          <div class="w-full max-w-[1060px] flex flex-col gap-14 sm:gap-20">
+            <!-- Row 1: Image Left -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+              <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/1.png" alt="Product output scroll and check mark illustration" class="w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[460px] mx-auto h-auto block select-none" />
+              <div class="flex flex-col gap-3 max-w-[340px] mx-auto sm:mx-0 w-full">
+                <span class="block w-[85%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[55%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[92%] h-[4px] rounded-full bg-[#E5E7EB] mt-1.5"></span>
+                <span class="block w-[78%] h-[4px] rounded-full bg-[#F1F3F5]"></span>
+                <span class="block w-[132px] h-[34px] rounded-full bg-[#E5E7EB] mt-2.5"></span>
+              </div>
+            </div>
+
+            <!-- Row 2: Image Right -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+              <div class="order-2 sm:order-1 flex flex-col items-start sm:items-end gap-3 max-w-[340px] mx-auto sm:ml-auto sm:mr-0 w-full">
+                <span class="block w-[85%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[92%] h-[4px] rounded-full bg-[#E5E7EB] mt-1.5"></span>
+                <span class="block w-[132px] h-[34px] rounded-full bg-[#E5E7EB] mt-2.5"></span>
+              </div>
+              <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/2.png" alt="Cloud sync folder illustration" class="order-1 sm:order-2 w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[460px] mx-auto h-auto block select-none" />
+            </div>
+
+            <!-- Row 3: Image Left -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+              <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/3.png" alt="Document signature and verification shield illustration" class="w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[460px] mx-auto h-auto block select-none" />
+              <div class="flex flex-col gap-3 max-w-[340px] mx-auto sm:mx-0 w-full">
+                <span class="block w-[85%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[55%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[92%] h-[4px] rounded-full bg-[#E5E7EB] mt-1.5"></span>
+                <span class="block w-[78%] h-[4px] rounded-full bg-[#F1F3F5]"></span>
+                <span class="block w-[132px] h-[34px] rounded-full bg-[#E5E7EB] mt-2.5"></span>
+              </div>
+            </div>
+
+            <!-- Row 4: Image Right -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+              <div class="order-2 sm:order-1 flex flex-col items-start sm:items-end gap-3 max-w-[340px] mx-auto sm:ml-auto sm:mr-0 w-full">
+                <span class="block w-[85%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[92%] h-[4px] rounded-full bg-[#E5E7EB] mt-1.5"></span>
+                <span class="block w-[132px] h-[34px] rounded-full bg-[#E5E7EB] mt-2.5"></span>
+              </div>
+              <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/4.png" alt="Locked folder security illustration" class="order-1 sm:order-2 w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[460px] mx-auto h-auto block select-none" />
+            </div>
+
+            <!-- Row 5: Image Left -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+              <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/5.png" alt="Mobile hand notifications illustration" class="w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[460px] mx-auto h-auto block select-none" />
+              <div class="flex flex-col gap-3 max-w-[340px] mx-auto sm:mx-0 w-full">
+                <span class="block w-[85%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[55%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[92%] h-[4px] rounded-full bg-[#E5E7EB] mt-1.5"></span>
+                <span class="block w-[78%] h-[4px] rounded-full bg-[#F1F3F5]"></span>
+                <span class="block w-[132px] h-[34px] rounded-full bg-[#E5E7EB] mt-2.5"></span>
+              </div>
+            </div>
+
+            <!-- Row 6: Image Right -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+              <div class="order-2 sm:order-1 flex flex-col items-start sm:items-end gap-3 max-w-[340px] mx-auto sm:ml-auto sm:mr-0 w-full">
+                <span class="block w-[85%] h-[12px] sm:h-[13px] rounded-full bg-[#E5E7EB]"></span>
+                <span class="block w-[92%] h-[4px] rounded-full bg-[#E5E7EB] mt-1.5"></span>
+                <span class="block w-[132px] h-[34px] rounded-full bg-[#E5E7EB] mt-2.5"></span>
+              </div>
+              <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/6.png" alt="Cloud upload files completed illustration" class="order-1 sm:order-2 w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[460px] mx-auto h-auto block select-none" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 10: Empty State Illustration -->
+    <section aria-label="Empty state illustrations" class="w-full bg-white py-7 sm:py-10 lg:py-12">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+        <h2 class="text-[22px] sm:text-[28px] font-bold text-[#1E2432] text-center mb-12 sm:mb-16">
+          Empty State Illustration
+        </h2>
+
+        <div class="max-w-[1060px] mx-auto flex flex-col gap-14 sm:gap-20">
+          <!-- Row 1: Frame 21 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+            <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Frame%2021.png" alt="No documents empty state illustration" class="w-full max-w-[290px] sm:max-w-[330px] lg:max-w-[350px] mx-auto h-auto block select-none" />
+            <div class="flex flex-col gap-3 max-w-[320px] sm:max-w-[340px] mx-auto sm:mx-0 w-full">
+              <span class="block w-[90%] h-[5px] sm:h-[6px] rounded-full bg-[#E5E7EB]"></span>
+              <span class="block w-[72%] h-[5px] sm:h-[6px] rounded-full bg-[#E5E7EB]"></span>
+              <span class="block w-[55%] h-[5px] sm:h-[6px] rounded-full bg-[#F1F3F5]"></span>
+            </div>
+          </div>
+
+          <!-- Row 2: Frame 321 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+            <div class="order-2 sm:order-1 flex flex-col gap-3 max-w-[320px] sm:max-w-[340px] mx-auto sm:ml-auto sm:mr-0 w-full">
+              <span class="block w-[90%] h-[5px] sm:h-[6px] rounded-full bg-[#E5E7EB]"></span>
+              <span class="block w-[72%] h-[5px] sm:h-[6px] rounded-full bg-[#E5E7EB]"></span>
+              <span class="block w-[55%] h-[5px] sm:h-[6px] rounded-full bg-[#F1F3F5]"></span>
+            </div>
+            <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Frame%20321.png" alt="Locked folder empty state illustration" class="order-1 sm:order-2 w-full max-w-[290px] sm:max-w-[330px] lg:max-w-[350px] mx-auto h-auto block select-none" />
+          </div>
+
+          <!-- Row 3: Frame 15 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
+            <img src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Frame%2015.png" alt="No mail notification empty state illustration" class="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] mx-auto h-auto block select-none" />
+            <div class="flex flex-col gap-3 max-w-[320px] sm:max-w-[340px] mx-auto sm:mx-0 w-full">
+              <span class="block w-[90%] h-[5px] sm:h-[6px] rounded-full bg-[#E5E7EB]"></span>
+              <span class="block w-[72%] h-[5px] sm:h-[6px] rounded-full bg-[#E5E7EB]"></span>
+              <span class="block w-[55%] h-[5px] sm:h-[6px] rounded-full bg-[#F1F3F5]"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: Icons (Horizontal Scrolling Icons Strip matching work-page width) -->
+    <section id="icons" aria-label="Product icon library" class="w-full bg-white py-7 sm:py-10 lg:py-12">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+        <h2 class="text-[24px] sm:text-[32px] lg:text-[36px] font-bold text-[#1E2432] text-center mb-10 sm:mb-12">
+          Icons
+        </h2>
+
+        <div class="w-full bg-[#EFF1F5] border border-[#E5E7EB] relative overflow-hidden md:h-[340px] lg:h-[380px] flex flex-col md:flex-row items-center">
+          <!-- Left Curved White Arch Backdrop (Desktop / Tablet) -->
+          <svg
+            class="hidden md:block absolute inset-y-0 left-0 w-[49%] h-full pointer-events-none select-none"
+            viewBox="0 0 1000 500"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M 0 0 L 360 0 C 780 0, 1000 200, 1000 500 L 0 500 Z" fill="#FFFFFF" />
+          </svg>
+
+          <!-- Left Side: Attached Hand Holding Phone Illustration -->
+          <div class="w-full bg-white md:bg-transparent md:w-[48%] h-[260px] sm:h-[300px] md:h-full relative z-10 flex items-end justify-center md:justify-start pl-2 sm:pl-5 lg:pl-8 overflow-hidden shrink-0">
+            <img
+              src="assets/images/illustrations/icons-hand-phone.png"
+              alt="Hand holding smartphone UI notification illustration"
+              class="h-[92%] md:h-[94%] lg:h-[95%] w-auto max-w-[92%] md:max-w-[90%] object-contain object-bottom block select-none"
+            />
+          </div>
+
+          <!-- Right Side: Horizontally Scrolling Icons (without extra wrapper bg behind icons) -->
+          <div class="w-full md:w-[52%] py-8 md:py-0 flex items-center relative z-10 overflow-hidden">
+            <div
+              class="icons-scroll-viewport relative w-full overflow-hidden"
+              style="mask-image: linear-gradient(to right, transparent 0%, black 7%, black 96%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 96%, transparent 100%);"
+            >
+              <div class="icons-horizontal-track">
+                <!-- Pass 1 of 17 icons -->
+                <div class="flex items-center gap-5 sm:gap-7 lg:gap-9 pr-5 sm:pr-7 lg:pr-9 shrink-0">
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20323.svg" alt="Code files icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20324.svg" alt="Clipboard check icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20325.svg" alt="Identity scan icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20326.svg" alt="3D sync cube icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20327.svg" alt="Video learning icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20411.svg" alt="Document icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20412.svg" alt="Folder icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20413.svg" alt="Workflow icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20414.svg" alt="Security icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20415.svg" alt="Analytics icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20416.svg" alt="Verified icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20417.svg" alt="Archive icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20418.svg" alt="Sync icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20419.svg" alt="Search icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20420.svg" alt="Link icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20421.svg" alt="Export icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20323-1.svg" alt="Message envelope icon" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                </div>
+
+                <!-- Seamless Duplicate Pass 2 for continuous horizontal loop -->
+                <div class="flex items-center gap-5 sm:gap-7 lg:gap-9 pr-5 sm:pr-7 lg:pr-9 shrink-0" aria-hidden="true">
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20323.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20324.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20325.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20326.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20327.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20411.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20412.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20413.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20414.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20415.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20416.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20417.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20418.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20419.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20420.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20421.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                  <img src="assets/images/illustrations/Work%20process%20icon/Frame%20323-1.svg" alt="" class="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] lg:w-[86px] lg:h-[86px] shrink-0 block select-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: Icon Illustration (3-Column Grid matching reference layout & zoomed sections + Next Work Nav) -->
+    <section aria-label="Spot icon illustrations" class="w-full bg-white pt-7 pb-14 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+        <h2 class="text-[24px] sm:text-[32px] lg:text-[36px] font-bold text-[#1E2432] text-center tracking-[-0.02em] mb-12 sm:mb-16">
+          Icon Illustration
+        </h2>
+
+        <div class="max-w-[1080px] mx-auto grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-12 lg:gap-16 items-start mb-16 sm:mb-20">
+          <!-- Column 1 -->
+          <div class="flex flex-col items-center sm:items-start">
+            <div class="h-[220px] sm:h-[240px] lg:h-[270px] w-full flex items-center justify-center sm:justify-start mb-6 sm:mb-8">
+              <img
+                src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Group%2085.png"
+                alt="Wallet with coins icon illustration"
+                class="h-[210px] sm:h-[235px] lg:h-[260px] w-auto object-contain block select-none"
+              />
+            </div>
+            <div class="w-full max-w-[270px] lg:max-w-[290px] flex flex-col gap-3 sm:gap-3.5">
+              <span class="block w-[92%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+              <div class="flex items-center gap-2 sm:gap-2.5 w-full">
+                <span class="block w-[46%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+                <span class="block w-[15%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+              </div>
+              <span class="block w-[32%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="flex flex-col items-center sm:items-start">
+            <div class="h-[220px] sm:h-[240px] lg:h-[270px] w-full flex items-center justify-center sm:justify-start mb-6 sm:mb-8">
+              <img
+                src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Frame%2018.png"
+                alt="Download folder progress check icon illustration"
+                class="w-[235px] sm:w-[260px] lg:w-[290px] max-w-full h-auto object-contain block select-none"
+              />
+            </div>
+            <div class="w-full max-w-[270px] lg:max-w-[290px] flex flex-col gap-3 sm:gap-3.5">
+              <span class="block w-[92%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+              <div class="flex items-center gap-2 sm:gap-2.5 w-full">
+                <span class="block w-[46%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+                <span class="block w-[15%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+              </div>
+              <span class="block w-[32%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+            </div>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="flex flex-col items-center sm:items-start">
+            <div class="h-[220px] sm:h-[240px] lg:h-[270px] w-full flex items-center justify-center sm:justify-start mb-6 sm:mb-8">
+              <img
+                src="assets/images/illustrations/Work%20process%20illustration%20and%20reference%20image/Frame%2024.png"
+                alt="Web URL search magnifying glass icon illustration"
+                class="w-[235px] sm:w-[260px] lg:w-[290px] max-w-full h-auto object-contain block select-none"
+              />
+            </div>
+            <div class="w-full max-w-[270px] lg:max-w-[290px] flex flex-col gap-3 sm:gap-3.5">
+              <span class="block w-[92%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+              <div class="flex items-center gap-2 sm:gap-2.5 w-full">
+                <span class="block w-[46%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+                <span class="block w-[15%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+              </div>
+              <span class="block w-[32%] h-[9px] sm:h-[11px] rounded-full bg-[#D9D9D9]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation: Next Work (Matches storyboard.html) -->
+        <nav aria-label="Illustrations page navigation" class="w-full pt-8 border-t border-[#E5E7EB] flex items-center justify-end">
+          <a
+            href="storyboard.html"
+            aria-label="Next work"
+            class="inline-flex items-center gap-3 text-[20px] sm:text-[24px] lg:text-[26px] font-semibold leading-none text-[#161616] hover:text-[#2B59FF] transition-colors duration-150"
+          >
+            <span>Next work</span>
+            <svg class="w-7 h-5 sm:w-8 sm:h-6 shrink-0" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="currentColor" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Section 4 Sequential Carousel with Black Cursor Arrow (matching storyboard.html)
+    (function() {
+      const slides = [
+        { src: 'assets/images/illustrations/4th%20section/Container.png', alt: 'Minimal monochrome portraits with red headphones and earbuds' },
+        { src: 'assets/images/illustrations/4th%20section/2.png', alt: 'Minimal character portraits with red earbuds' },
+        { src: 'assets/images/illustrations/4th%20section/3.png', alt: 'Minimal red crab and white dog illustrations' },
+        { src: 'assets/images/illustrations/4th%20section/4.png', alt: 'Minimal black deer with red antlers and bull illustrations' }
+      ];
+
+      slides.forEach(s => {
+        const pre = new Image();
+        pre.src = s.src;
+      });
+
+      const wrap = document.getElementById('sec4-carousel-wrap');
+      const stage = document.getElementById('sec4-stage');
+      const imgEl = document.getElementById('sec4-img');
+      const cursorArrow = document.getElementById('sec4-cursor-arrow');
+      const cursorSvg = document.getElementById('sec4-cursor-svg');
+      const prevBtn = document.getElementById('sec4-prev-btn');
+      const nextBtn = document.getElementById('sec4-next-btn');
+      if (!wrap || !stage || !imgEl) return;
+
+      let idx = 0;
+      let lastX = null;
+      let lastY = null;
+
+      function hideArrow() {
+        wrap.classList.remove('is-pointer-active');
+        if (cursorArrow) cursorArrow.style.opacity = '0';
+      }
+
+      function updateArrowAt(clientX, clientY) {
+        if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+        const wrapRect = wrap.getBoundingClientRect();
+        const insideWrap = clientY >= wrapRect.top && clientY <= wrapRect.bottom && clientX >= wrapRect.left && clientX <= wrapRect.right;
+        if (!insideWrap) {
+          hideArrow();
+          return;
+        }
+        const stageRect = stage.getBoundingClientRect();
+        const isPrev = clientX < stageRect.left + stageRect.width / 2;
+        if (cursorArrow && cursorSvg) {
+          cursorArrow.style.transform = 'translate3d(' + (clientX - 24) + 'px, ' + (clientY - 17) + 'px, 0)';
+          cursorArrow.style.opacity = '1';
+          cursorSvg.style.transform = isPrev ? 'scaleX(-1)' : 'scaleX(1)';
+        }
+        wrap.classList.add('is-pointer-active');
+      }
+
+      function showSlide(targetIdx, direction) {
+        idx = (targetIdx + slides.length) % slides.length;
+        imgEl.classList.remove('il-enter-next', 'il-enter-prev');
+        void imgEl.offsetWidth;
+        imgEl.src = slides[idx].src;
+        imgEl.alt = slides[idx].alt;
+        imgEl.classList.add(direction === 'prev' ? 'il-enter-prev' : 'il-enter-next');
+      }
+
+      wrap.addEventListener('mousemove', (e) => {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        updateArrowAt(lastX, lastY);
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        lastX = null;
+        lastY = null;
+        hideArrow();
+      });
+
+      window.addEventListener('scroll', () => {
+        if (lastX !== null && lastY !== null) {
+          updateArrowAt(lastX, lastY);
+        }
+      }, { passive: true });
+
+      wrap.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const rect = stage.getBoundingClientRect();
+        const isPrev = e.clientX < rect.left + rect.width / 2;
+        showSlide(isPrev ? idx - 1 : idx + 1, isPrev ? 'prev' : 'next');
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showSlide(idx - 1, 'prev');
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showSlide(idx + 1, 'next');
+        });
+      }
+
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          showSlide(idx + 1, 'next');
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showSlide(idx - 1, 'prev');
+        }
+      });
+    })();
+
+    // Section 9: Card elevation & active icon only on hover/focus, reverting when pointer leaves
+    (function() {
+      const cards = document.querySelectorAll('#wp-cards-grid .wp-feature-card');
+      if (!cards.length) return;
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          cards.forEach(c => c.classList.remove('is-active'));
+          card.classList.add('is-active');
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('is-active');
+        });
+      });
+    })();
+
+    // Menu Drawer Open/Close (matching storyboard.html)
+    (function() {
+      const toggleBtn = document.getElementById('il-menu-toggle');
+      const closeBtn = document.getElementById('il-menu-close');
+      const overlay = document.getElementById('il-menu-overlay');
+      const sec4Wrap = document.getElementById('sec4-carousel-wrap');
+      const cursorArrow = document.getElementById('sec4-cursor-arrow');
+      if (!toggleBtn || !overlay) return;
+
+      let isOpen = false;
+
+      function setMenuOpen(open) {
+        isOpen = open;
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        if (open) {
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100', 'pointer-events-auto');
+          if (sec4Wrap) sec4Wrap.classList.remove('is-pointer-active');
+          if (cursorArrow) cursorArrow.style.opacity = '0';
+          document.body.style.overflow = 'hidden';
+        } else {
+          overlay.classList.remove('opacity-100', 'pointer-events-auto');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          document.body.style.overflow = '';
+        }
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(true);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => setMenuOpen(false));
+      }
+
+      overlay.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) {
+          setMenuOpen(false);
+        }
+      });
+    })();
+
+    // Section 2 Spider Thread Descent & Continuous Swing (matching index.html Section 7)
+    (function() {
+      const section = document.getElementById('art-ai-section');
+      const spiderContainer = document.getElementById('il-spider-container');
+      const spiderThread = document.getElementById('il-spider-thread');
+      const spiderBody = document.getElementById('il-spider-body');
+      if (!section || !spiderContainer || !spiderThread || !spiderBody) return;
+
+      let hasAnimated = false;
+      let observer = null;
+      let swingStartTime = null;
+
+      const legSpecs = [
+        { side: 'l', sel: '.spider-leg-l1', pts: [7, 4,   5, 0.5,   2, 1,     1, 3.5],  lag: 0.00, dx: 1.6, dy: 1.4 },
+        { side: 'r', sel: '.spider-leg-r1', pts: [7, 4,   5, 0.5,   2, 1,     1, 3.5],  lag: 0.02, dx: 1.6, dy: 1.4 },
+        { side: 'l', sel: '.spider-leg-l2', pts: [6, 6,   2, 4.5,   0, 6.5,   0, 9.5],  lag: 0.04, dx: 2.0, dy: 1.8 },
+        { side: 'r', sel: '.spider-leg-r2', pts: [6, 6,   2, 4.5,   0, 6.5,   0, 9.5],  lag: 0.06, dx: 2.0, dy: 1.8 },
+        { side: 'l', sel: '.spider-leg-l3', pts: [6, 8.5, 1, 9.5,   0.5, 13, 2.5, 15.5], lag: 0.08, dx: 2.5, dy: 1.5 },
+        { side: 'r', sel: '.spider-leg-r3', pts: [6, 8.5, 1, 9.5,   0.5, 13, 2.5, 15.5], lag: 0.10, dx: 2.5, dy: 1.5 },
+        { side: 'l', sel: '.spider-leg-l4', pts: [7, 10.5, 4.5, 13.5, 4.5, 16.5, 6, 18], lag: 0.12, dx: 2.8, dy: 1.1 },
+        { side: 'r', sel: '.spider-leg-r4', pts: [7, 10.5, 4.5, 13.5, 4.5, 16.5, 6, 18], lag: 0.14, dx: 2.8, dy: 1.1 }
+      ].map(spec => ({
+        ...spec,
+        el: spiderBody.querySelector(spec.sel)
+      }));
+
+      function updateSpiderLegs(swingPhase, dropLift, swingBlend) {
+        for (let i = 0; i < legSpecs.length; i++) {
+          const leg = legSpecs[i];
+          if (!leg.el) continue;
+
+          const p = leg.pts;
+          const theta = 2 * Math.PI * (swingPhase - leg.lag);
+          const drag = Math.cos(theta) * swingBlend;
+          const secondaryRipple = Math.sin(theta * 2 + i * 0.9) * 0.55 * swingBlend;
+
+          const worldDx = drag * leg.dx;
+          const localDx = leg.side === 'l' ? worldDx : -worldDx;
+          const localDy = (localDx * 0.38) + secondaryRipple * leg.dy - dropLift * 2.2;
+
+          const c1x = p[2] + localDx * 0.35;
+          const c1y = p[3] + localDy * 0.45;
+          const c2x = p[4] + localDx * 0.72;
+          const c2y = p[5] + localDy * 0.80;
+          const ex  = p[6] + localDx;
+          const ey  = p[7] + localDy;
+
+          const fx = leg.side === 'l'
+            ? (x) => x.toFixed(2)
+            : (x) => (20 - x).toFixed(2);
+
+          leg.el.setAttribute(
+            'd',
+            `M ${fx(p[0])} ${p[1]} C ${fx(c1x)} ${c1y.toFixed(2)}, ${fx(c2x)} ${c2y.toFixed(2)}, ${fx(ex)} ${ey.toFixed(2)}`
+          );
+        }
+      }
+
+      function runLegSwingLoop(now) {
+        if (!swingStartTime) swingStartTime = now;
+        const elapsed = now - swingStartTime;
+        const cycleMs = 3400;
+        const phase = (elapsed % cycleMs) / cycleMs;
+        const swingBlend = Math.min(elapsed / 450, 1);
+        updateSpiderLegs(phase, 0, swingBlend);
+        requestAnimationFrame(runLegSwingLoop);
+      }
+
+      function getSpiderTargetY() {
+        const h = section.getBoundingClientRect().height;
+        return h > 220 ? Math.round(h * 0.56) : 260;
+      }
+
+      function cleanUpListeners() {
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+        section.removeEventListener('mouseenter', onTrigger);
+        section.removeEventListener('pointerenter', onTrigger);
+        window.removeEventListener('scroll', checkVisibility);
+      }
+
+      function spiderDropEase(t) {
+        if (t < 0.82) {
+          const p = t / 0.82;
+          return (1 - Math.pow(1 - p, 3)) * 1.018;
+        } else {
+          const p = (t - 0.82) / 0.18;
+          return 1.018 - (0.018 * Math.sin(p * Math.PI * 0.5));
+        }
+      }
+
+      function animateSpider() {
+        if (hasAnimated) return;
+        hasAnimated = true;
+        cleanUpListeners();
+
+        const targetY = getSpiderTargetY();
+        const duration = 1350;
+        let startTime = null;
+
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const t = Math.min(elapsed / duration, 1);
+          const progress = spiderDropEase(t);
+          spiderThread.style.height = (targetY * progress).toFixed(1) + 'px';
+
+          const dropLift = Math.sin(t * Math.PI) * (1 - t * 0.35);
+          updateSpiderLegs(0, dropLift, 0);
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            spiderThread.style.height = targetY.toFixed(1) + 'px';
+            spiderContainer.classList.add('spider-swinging');
+            swingStartTime = timestamp;
+            requestAnimationFrame(runLegSwingLoop);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      function onTrigger() {
+        if (!hasAnimated) animateSpider();
+      }
+
+      function checkVisibility() {
+        if (hasAnimated) return;
+        const rect = section.getBoundingClientRect();
+        const winH = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < winH && rect.bottom > 0) {
+          onTrigger();
+        }
+      }
+
+      section.addEventListener('mouseenter', onTrigger, { passive: true });
+      section.addEventListener('pointerenter', onTrigger, { passive: true });
+      window.addEventListener('scroll', checkVisibility, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hasAnimated) onTrigger();
+          });
+        }, { threshold: 0.05 });
+        observer.observe(section);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(checkVisibility, 200));
+      } else {
+        setTimeout(checkVisibility, 200);
+      }
+    })();
+  </script>
+
+</body>
+</html>

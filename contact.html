@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · SASIDHARAN</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            editorialItalic: ['"Newsreader"', '"Instrument Serif"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #161616;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-editorial-italic {
+      font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-variation-settings: 'opsz' 72;
+    }
+
+    /* Menu Drawer Navigation Hover Animation (matching storyboard.html & index.html) */
+    .menu-nav-arrow {
+      position: absolute;
+      left: 0;
+      top: 0.24em;
+      width: 0.76em;
+      height: 0.56em;
+      opacity: 0;
+      transform: translateX(-0.35em);
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .menu-nav-label {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .menu-nav-item:hover .menu-nav-arrow,
+    .menu-nav-item:focus-visible .menu-nav-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .menu-nav-item:hover .menu-nav-label,
+    .menu-nav-item:focus-visible .menu-nav-label {
+      opacity: 0.7;
+      transform: translateX(1.05em);
+    }
+  </style>
+</head>
+<body class="bg-white text-[#161616] selection:bg-[#FA5D38] selection:text-white">
+
+  <!-- Full-Screen Navigation Overlay (Matching storyboard.html) -->
+  <div
+    id="ct-menu-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    class="fixed inset-0 z-[80] bg-[#D8F45B] overflow-y-auto flex flex-col justify-between opacity-0 pointer-events-none transition-opacity duration-300 ease-out select-none"
+  >
+    <!-- Close Button -->
+    <button
+      id="ct-menu-close"
+      type="button"
+      aria-label="Close navigation menu"
+      class="absolute top-5 right-5 sm:top-7 sm:right-[74px] lg:right-[82px] z-[90] w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+    >
+      <svg class="w-full h-full block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g fill="#161616">
+          <rect x="11" y="11" width="42" height="42"/>
+          <circle cx="11" cy="11" r="8.5"/><circle cx="25" cy="11" r="8.5"/><circle cx="39" cy="11" r="8.5"/><circle cx="53" cy="11" r="8.5"/>
+          <circle cx="11" cy="25" r="8.5"/><circle cx="53" cy="25" r="8.5"/>
+          <circle cx="11" cy="39" r="8.5"/><circle cx="53" cy="39" r="8.5"/>
+          <circle cx="11" cy="53" r="8.5"/><circle cx="25" cy="53" r="8.5"/><circle cx="39" cy="53" r="8.5"/><circle cx="53" cy="53" r="8.5"/>
+        </g>
+        <path d="M22 22L42 42M42 22L22 42" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square"/>
+      </svg>
+    </button>
+
+    <!-- Main 2-Column Content -->
+    <div class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 py-12 flex-1 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-12">
+      <div class="w-full md:w-[48%] flex justify-center md:justify-start items-center">
+        <div class="w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[500px]">
+          <img
+            src="assets/images/storyboard-menu-illustration.png"
+            alt="Sketchbook doorway illustration"
+            class="w-full h-auto block select-none pointer-events-none"
+          />
+        </div>
+      </div>
+
+      <div class="w-full md:w-[46%] flex flex-col items-start justify-center md:pl-8 lg:pl-12">
+        <nav class="flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
+          <a href="index.html#disciplines" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">WORK</span>
+          </a>
+
+          <a href="index.html#about" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">ABOUT</span>
+          </a>
+
+          <a href="index.html#contact" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">
+              <span>CONTACT</span>
+              <span class="block w-[105%] h-[2px] bg-[#161616] mt-1.5 sm:mt-2 rounded-full"></span>
+            </span>
+          </a>
+
+          <a href="index.html#journey" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">CAREERS</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 pt-6 sm:pt-8 pb-4 flex items-center justify-between">
+    <a
+      href="index.html#contact"
+      class="inline-flex items-center justify-center text-[#161616] hover:text-[#FA5D38] transition-colors duration-150"
+      aria-label="Back to home page"
+    >
+      <svg class="w-7 h-5 sm:w-8 sm:h-6 -scale-x-100 shrink-0" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+      </svg>
+    </a>
+
+    <button
+      id="ct-menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="ct-menu-overlay"
+      class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.1)]"
+    >
+      <svg class="w-full h-full block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g fill="#FA5D38">
+          <rect x="11" y="11" width="42" height="42"/>
+          <circle cx="11" cy="11" r="8.5"/><circle cx="25" cy="11" r="8.5"/><circle cx="39" cy="11" r="8.5"/><circle cx="53" cy="11" r="8.5"/>
+          <circle cx="11" cy="25" r="8.5"/><circle cx="53" cy="25" r="8.5"/>
+          <circle cx="11" cy="39" r="8.5"/><circle cx="53" cy="39" r="8.5"/>
+          <circle cx="11" cy="53" r="8.5"/><circle cx="25" cy="53" r="8.5"/><circle cx="39" cy="53" r="8.5"/><circle cx="53" cy="53" r="8.5"/>
+        </g>
+        <path d="M19 23.5H45M19 32H45M19 40.5H45" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Send Mail Section -->
+  <main class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 py-8 sm:py-12 lg:py-16 flex-1 flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+      <!-- Left Column: Info & Links -->
+      <div class="lg:col-span-5 flex flex-col items-start">
+        <p class="text-[13px] sm:text-[14px] font-semibold text-[#FA5D38] uppercase tracking-[0.06em] mb-3">
+          Have a good idea?
+        </p>
+
+        <h1 class="text-[40px] sm:text-[48px] lg:text-[54px] font-bold text-[#161616] tracking-[-0.035em] leading-[1.08] mb-4">
+          Let’s make<br>
+          <span class="font-editorial-italic font-medium text-[#FA5D38]">something lovely.</span>
+        </h1>
+
+        <p class="text-[14px] sm:text-[15px] text-[#555562] leading-[1.6] mb-6 max-w-[440px]">
+          Send your message directly below and it will be delivered straight to
+          <a href="mailto:Sasismith46@gmail.com" class="font-semibold text-[#161616] underline decoration-[#FA5D38]/60 underline-offset-4 hover:text-[#FA5D38] transition-colors">Sasismith46@gmail.com</a>.
+        </p>
+
+        <div class="flex flex-wrap gap-2.5 items-center mb-8">
+          <a
+            href="https://www.behance.net/sasismith46"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center h-[34px] px-4 rounded-full border border-[#BCBAB5] text-[12px] font-bold text-[#76767E] tracking-[0.05em] uppercase hover:border-black hover:text-black transition-colors duration-150"
+          >
+            BEHANCE
+          </a>
+          <a
+            href="https://www.linkedin.com/in/sasi-dharan-2146651b4/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center h-[34px] px-4 rounded-full border border-[#BCBAB5] text-[12px] font-bold text-[#76767E] tracking-[0.05em] uppercase hover:border-black hover:text-black transition-colors duration-150"
+          >
+            LINKEDIN
+          </a>
+        </div>
+
+        <div class="w-full max-w-[340px] sm:max-w-[380px] hidden sm:block">
+          <img
+            src="assets/images/contact-illustration.png"
+            alt="Pencil drawing illustration"
+            class="w-full h-auto block select-none pointer-events-none"
+          />
+        </div>
+      </div>
+
+      <!-- Right Column: Compose Mail Form Card (FormSubmit Hosted Backend -> Sasismith46@gmail.com) -->
+      <div class="lg:col-span-7">
+        <div class="w-full rounded-2xl border border-[#EDEDF0] bg-[#FAFAF9] p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(22,22,22,0.04)]">
+          <!-- Compose Header: To Recipient -->
+          <div class="flex flex-wrap items-center gap-2.5 pb-5 mb-6 border-b border-[#EDEDF0]">
+            <span class="text-[13px] font-semibold uppercase tracking-[0.05em] text-[#757580]">To</span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#EDEDF0] text-[13px] font-semibold text-[#161616]">
+              <span class="w-2 h-2 rounded-full bg-[#FA5D38]" aria-hidden="true"></span>
+              Sasismith46@gmail.com
+            </span>
+          </div>
+
+          <form
+            id="contact-form"
+            action="https://formsubmit.co/Sasismith46@gmail.com"
+            method="POST"
+            class="flex flex-col gap-5"
+          >
+            <!-- FormSubmit Configuration -->
+            <input type="hidden" name="_subject" id="ct-hidden-subject" value="New Portfolio Inquiry for Sasidharan">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="flex flex-col gap-1.5">
+                <label for="ct-name" class="text-[13px] font-semibold text-[#161616]">Your Name</label>
+                <input
+                  id="ct-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Enter your name"
+                  class="w-full rounded-xl border border-[#D1D1D6] bg-white px-4 py-3 text-[14px] text-[#161616] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FA5D38] focus:ring-2 focus:ring-[#FA5D38]/15 transition"
+                >
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="ct-email" class="text-[13px] font-semibold text-[#161616]">Your Email</label>
+                <input
+                  id="ct-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  class="w-full rounded-xl border border-[#D1D1D6] bg-white px-4 py-3 text-[14px] text-[#161616] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FA5D38] focus:ring-2 focus:ring-[#FA5D38]/15 transition"
+                >
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="ct-subject" class="text-[13px] font-semibold text-[#161616]">Subject</label>
+              <input
+                id="ct-subject"
+                name="subject"
+                type="text"
+                required
+                placeholder="Project inquiry, illustration request, or collaboration"
+                class="w-full rounded-xl border border-[#D1D1D6] bg-white px-4 py-3 text-[14px] text-[#161616] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#FA5D38] focus:ring-2 focus:ring-[#FA5D38]/15 transition"
+              >
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="ct-message" class="text-[13px] font-semibold text-[#161616]">Message</label>
+              <textarea
+                id="ct-message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Tell me about your project, timeline, and ideas..."
+                class="w-full rounded-xl border border-[#D1D1D6] bg-white px-4 py-3 text-[14px] text-[#161616] placeholder:text-[#9CA3AF] resize-y focus:outline-none focus:border-[#FA5D38] focus:ring-2 focus:ring-[#FA5D38]/15 transition"
+              ></textarea>
+            </div>
+
+            <!-- Action Row -->
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+              <button
+                id="ct-submit-btn"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FA5D38] hover:bg-[#E84E29] disabled:opacity-60 disabled:cursor-not-allowed text-white text-[14px] sm:text-[15px] font-semibold shadow-sm hover:shadow transition-all duration-200 cursor-pointer"
+              >
+                <span id="ct-submit-label">Send Mail</span>
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2 11 13"/>
+                  <path d="M22 2 15 22 11 13 2 9 22 2z"/>
+                </svg>
+              </button>
+
+              <a
+                id="ct-gmail-direct"
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Sasismith46@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[13px] font-medium text-[#757580] hover:text-[#161616] underline underline-offset-4 transition-colors"
+              >
+                Or compose directly in Gmail Web
+              </a>
+            </div>
+          </form>
+
+          <!-- Submission Status Output -->
+          <div
+            id="ct-status"
+            role="status"
+            aria-live="polite"
+            class="hidden mt-6 rounded-xl px-4 py-3.5 text-[14px] leading-relaxed"
+          ></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // Menu Drawer Toggle (matching storyboard.html)
+    (function () {
+      const toggleBtn = document.getElementById('ct-menu-toggle');
+      const closeBtn = document.getElementById('ct-menu-close');
+      const overlay = document.getElementById('ct-menu-overlay');
+      if (!toggleBtn || !overlay) return;
+
+      let isOpen = false;
+
+      function setMenuOpen(open) {
+        isOpen = open;
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100', 'pointer-events-auto');
+          document.body.style.overflow = 'hidden';
+        } else {
+          overlay.classList.remove('opacity-100', 'pointer-events-auto');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          document.body.style.overflow = '';
+        }
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(true);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => setMenuOpen(false));
+      }
+
+      overlay.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) {
+          setMenuOpen(false);
+        }
+      });
+    })();
+
+    // FormSubmit AJAX Delivery -> Sasismith46@gmail.com
+    (function () {
+      const form = document.getElementById('contact-form');
+      const nameInput = document.getElementById('ct-name');
+      const emailInput = document.getElementById('ct-email');
+      const subjectInput = document.getElementById('ct-subject');
+      const messageInput = document.getElementById('ct-message');
+      const hiddenSubject = document.getElementById('ct-hidden-subject');
+      const submitBtn = document.getElementById('ct-submit-btn');
+      const submitLabel = document.getElementById('ct-submit-label');
+      const statusBox = document.getElementById('ct-status');
+      const gmailDirectLink = document.getElementById('ct-gmail-direct');
+      if (!form) return;
+
+      const recipient = 'Sasismith46@gmail.com';
+      const ajaxEndpoint = 'https://formsubmit.co/ajax/' + recipient;
+
+      function buildPrefilledGmailUrl() {
+        const name = (nameInput.value || '').trim();
+        const email = (emailInput.value || '').trim();
+        const subject = (subjectInput.value || '').trim();
+        const message = (messageInput.value || '').trim();
+        const bodyLines = [];
+        if (message) bodyLines.push(message);
+        if (name || email) {
+          bodyLines.push('', '---', 'From: ' + (name || 'Visitor') + (email ? ' <' + email + '>' : ''));
+        }
+        const params = new URLSearchParams({
+          view: 'cm',
+          fs: '1',
+          to: recipient
+        });
+        if (subject) params.set('su', subject);
+        if (bodyLines.length) params.set('body', bodyLines.join('\n'));
+        return 'https://mail.google.com/mail/?' + params.toString();
+      }
+
+      [nameInput, emailInput, subjectInput, messageInput].forEach(el => {
+        el.addEventListener('input', () => {
+          if (gmailDirectLink) gmailDirectLink.href = buildPrefilledGmailUrl();
+        });
+      });
+
+      function setStatusTone(type) {
+        statusBox.classList.remove('hidden', 'bg-[#ECFDF5]', 'border-[#10B981]/30', 'text-[#065F46]', 'bg-[#FEF2F2]', 'border-[#EF4444]/30', 'text-[#991B1B]');
+        statusBox.classList.add('border');
+        if (type === 'success') {
+          statusBox.classList.add('bg-[#ECFDF5]', 'border-[#10B981]/30', 'text-[#065F46]');
+        } else {
+          statusBox.classList.add('bg-[#FEF2F2]', 'border-[#EF4444]/30', 'text-[#991B1B]');
+        }
+      }
+
+      function showErrorWithFallback(prefixText, gmailUrl) {
+        setStatusTone('error');
+        const link = document.createElement('a');
+        link.href = gmailUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'underline font-semibold';
+        link.textContent = 'Send via Gmail Web instead';
+        statusBox.replaceChildren(document.createTextNode(prefixText + ' '), link, document.createTextNode('.'));
+      }
+
+      function showSuccess() {
+        setStatusTone('success');
+        const title = document.createElement('strong');
+        title.textContent = 'Mail sent!';
+        const recipientEl = document.createElement('strong');
+        recipientEl.textContent = recipient;
+        const note = document.createElement('span');
+        note.className = 'block text-[12px] mt-1 opacity-85';
+        note.textContent = 'Note: If this is the first submission from this domain/localhost, open the one-time FormSubmit confirmation email sent to ' + recipient + ' to activate future deliveries.';
+        statusBox.replaceChildren(
+          title,
+          document.createTextNode(' Your message has been submitted to '),
+          recipientEl,
+          document.createTextNode('.'),
+          note
+        );
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const honey = form.querySelector('input[name="_honey"]');
+        if (honey && honey.value) return;
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const subject = subjectInput.value.trim();
+        const message = messageInput.value.trim();
+        if (!name || !email || !subject || !message) return;
+
+        if (hiddenSubject) {
+          hiddenSubject.value = '[Portfolio] ' + subject;
+        }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Sending...';
+        statusBox.classList.add('hidden');
+
+        try {
+          const res = await fetch(ajaxEndpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              _replyto: email,
+              _subject: '[Portfolio] ' + subject,
+              _template: 'table',
+              _captcha: 'false',
+              subject: subject,
+              message: message
+            })
+          });
+
+          const data = await res.json().catch(() => ({}));
+          const isSuccess = res.ok && (data.success === true || data.success === 'true');
+
+          if (isSuccess) {
+            form.reset();
+            if (gmailDirectLink) gmailDirectLink.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(recipient);
+            showSuccess();
+          } else {
+            const detail = data && data.message ? ' (' + data.message + ')' : '';
+            showErrorWithFallback('Could not complete automatic delivery' + detail + '.', buildPrefilledGmailUrl());
+          }
+        } catch (err) {
+          showErrorWithFallback('Network error while contacting the mail service.', buildPrefilledGmailUrl());
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Send Mail';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

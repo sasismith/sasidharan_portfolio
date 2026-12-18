@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Art · SASIDHARAN</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abel&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            abel: ['"Abel"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      min-height: 100%;
+      background-color: #10011F;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #10011F;
+      background-image: linear-gradient(
+        180deg,
+        #10011F 0%,
+        #190131 20%,
+        #2C0157 40%,
+        #37016A 50%,
+        #4A0191 70%,
+        #4F029A 75%,
+        #320063 90%,
+        #1D0038 100%
+      );
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    #first-section-wrap.is-pointer-active {
+      cursor: none;
+    }
+
+    #first-cursor-arrow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 48px;
+      height: 35px;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 0.16s ease;
+      will-change: transform, opacity;
+    }
+
+    #first-cursor-arrow svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes gaSlideInFromRight {
+      0% { opacity: 0; transform: translateX(42px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes gaSlideInFromLeft {
+      0% { opacity: 0; transform: translateX(-42px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .ga-enter-next {
+      animation: gaSlideInFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ga-enter-prev {
+      animation: gaSlideInFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Menu Drawer Navigation Hover Animation (matching storyboard.html) */
+    .menu-nav-arrow {
+      position: absolute;
+      left: 0;
+      top: 0.24em;
+      width: 0.76em;
+      height: 0.56em;
+      opacity: 0;
+      transform: translateX(-0.35em);
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .menu-nav-label {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .menu-nav-item:hover .menu-nav-arrow,
+    .menu-nav-item:focus-visible .menu-nav-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .menu-nav-item:hover .menu-nav-label,
+    .menu-nav-item:focus-visible .menu-nav-label {
+      opacity: 0.7;
+      transform: translateX(1.05em);
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#FA5D38] selection:text-white">
+
+  <!-- Full-Screen Navigation Overlay (Dark Pink BG, White text/arrow/close-button BG) -->
+  <div
+    id="ga-menu-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    class="fixed inset-0 z-[80] bg-[#831843] overflow-y-auto flex flex-col justify-between opacity-0 pointer-events-none transition-opacity duration-300 ease-out select-none"
+  >
+    <!-- Close Button (Slightly darker lime-green scalloped badge with dark X) -->
+    <button
+      id="ga-menu-close"
+      type="button"
+      aria-label="Close navigation menu"
+      class="absolute top-5 right-[66px] sm:top-7 sm:right-[74px] lg:right-[82px] z-[90] w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.2)]"
+    >
+      <svg class="w-full h-full block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g fill="#BBD93B">
+          <rect x="11" y="11" width="42" height="42"/>
+          <circle cx="11" cy="11" r="8.5"/><circle cx="25" cy="11" r="8.5"/><circle cx="39" cy="11" r="8.5"/><circle cx="53" cy="11" r="8.5"/>
+          <circle cx="11" cy="25" r="8.5"/><circle cx="53" cy="25" r="8.5"/>
+          <circle cx="11" cy="39" r="8.5"/><circle cx="53" cy="39" r="8.5"/>
+          <circle cx="11" cy="53" r="8.5"/><circle cx="25" cy="53" r="8.5"/><circle cx="39" cy="53" r="8.5"/><circle cx="53" cy="53" r="8.5"/>
+        </g>
+        <path d="M22 22L42 42M42 22L22 42" stroke="#161616" stroke-width="2.6" stroke-linecap="square"/>
+      </svg>
+    </button>
+
+    <!-- Main 2-Column Content -->
+    <div class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 py-12 flex-1 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-12">
+      <div class="w-full md:w-[48%] flex justify-center md:justify-start items-center">
+        <div class="w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[500px]">
+          <img
+            src="assets/images/game-art/menu-illustration-green.png"
+            alt="Sketchbook doorway illustration"
+            class="w-full h-auto block select-none pointer-events-none"
+          />
+        </div>
+      </div>
+
+      <div class="w-full md:w-[46%] flex flex-col items-start justify-center md:pl-8 lg:pl-12">
+        <nav class="flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
+          <a href="index.html#disciplines" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-white tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#FFFFFF" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">
+              <span>WORK</span>
+              <span class="block w-[105%] h-[2px] bg-white mt-1.5 sm:mt-2 rounded-full"></span>
+            </span>
+          </a>
+
+          <a href="index.html#about" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-white tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#FFFFFF" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">ABOUT</span>
+          </a>
+
+          <a href="index.html#contact" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-white tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#FFFFFF" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">CONTACT</span>
+          </a>
+
+          <a href="index.html#journey" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-white tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#FFFFFF" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">CAREERS</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="w-full pt-5 sm:pt-7 pb-8 sm:pb-12 lg:pb-14">
+    <!-- Top-Right White Back Arrow (Matches storyboard.html design) -->
+    <div class="w-full max-w-[1260px] mx-auto px-4 sm:px-8 lg:px-12 flex justify-end">
+      <a 
+        href="index.html#disciplines" 
+        aria-label="Back to portfolio"
+        class="inline-flex items-center justify-center text-white hover:text-[#D8F45B] transition-colors duration-150"
+      >
+        <svg class="w-7 h-5 sm:w-8 sm:h-6 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+          <path fill="currentColor" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Centered Page Title -->
+    <div class="w-full max-w-[1260px] mx-auto px-4 sm:px-8 lg:px-12 pt-3 sm:pt-5 flex items-center justify-center">
+      <h1 class="font-abel font-normal text-[48px] sm:text-[62px] lg:text-[74px] tracking-[0.01em] text-[#D8F45B] text-center leading-none">
+        <span class="relative inline-block">
+          Game Art
+          <svg
+            class="absolute -top-[0.18em] -right-[0.38em] w-[0.42em] h-[0.42em] text-white pointer-events-none select-none"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M12 0 C13.2 8.2 15.8 10.8 24 12 C15.8 13.2 13.2 15.8 12 24 C10.8 15.8 8.2 13.2 0 12 C8.2 10.8 10.8 8.2 12 0 Z"/>
+          </svg>
+        </span>
+      </h1>
+    </div>
+  </header>
+
+  <!-- ==================== GAME ART GALLERY ==================== -->
+  <main class="w-full pb-16 sm:pb-24 lg:pb-28 relative">
+
+    <!-- Sticky Menu Button Rail (Matches storyboard.html navigation icon) -->
+    <div class="absolute inset-0 pointer-events-none z-30">
+      <button
+        id="ga-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="ga-menu-overlay"
+        class="sticky top-5 ml-auto mr-[20px] sm:mr-[80px] md:mr-[160px] lg:mr-[244px] pointer-events-auto w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 focus:outline-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
+      >
+        <svg class="w-full h-full block" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <g fill="#FA5D38">
+            <rect x="11" y="11" width="42" height="42"/>
+            <circle cx="11" cy="11" r="8.5"/><circle cx="25" cy="11" r="8.5"/><circle cx="39" cy="11" r="8.5"/><circle cx="53" cy="11" r="8.5"/>
+            <circle cx="11" cy="25" r="8.5"/><circle cx="53" cy="25" r="8.5"/>
+            <circle cx="11" cy="39" r="8.5"/><circle cx="53" cy="39" r="8.5"/>
+            <circle cx="11" cy="53" r="8.5"/><circle cx="25" cy="53" r="8.5"/><circle cx="39" cy="53" r="8.5"/><circle cx="53" cy="53" r="8.5"/>
+          </g>
+          <path d="M19 23.5H45M19 32H45M19 40.5H45" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Section 1: Character Concept Parchments (Transparent BG, uniform width, storyboard-style slide + white arrow) -->
+    <section id="first-section-wrap" aria-label="Character concept sheets" class="w-full relative">
+      <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div
+          id="first-section-stage"
+          tabindex="0"
+          role="region"
+          aria-label="Character concept sheets. Click left side for previous, right side for next."
+          class="relative w-full mx-auto overflow-x-hidden select-none outline-none"
+        >
+          <img 
+            id="first-section-img"
+            src="assets/images/game-art/Group%20775-clean.png" 
+            alt="Character costume lineup A to D on parchment" 
+            class="w-full h-auto block select-none pointer-events-none"
+          />
+
+          <!-- Touch / Fallback Controls using Attached White Arrow -->
+          <button
+            id="first-prev-btn"
+            type="button"
+            aria-label="Previous character sheet"
+            class="md:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-black/50 rounded-full shadow-sm"
+          >
+            <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#FFFFFF" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+          </button>
+          <button
+            id="first-next-btn"
+            type="button"
+            aria-label="Next character sheet"
+            class="md:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-black/50 rounded-full shadow-sm"
+          >
+            <svg class="w-6 h-4" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#FFFFFF" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating Cursor-Following Attached White Arrow -->
+      <div id="first-cursor-arrow" aria-hidden="true">
+        <svg id="first-cursor-svg" viewBox="0 0 264 194" fill="none">
+          <path 
+            fill="#FFFFFF" 
+            d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col gap-8 sm:gap-[36px] lg:gap-10 mt-8 sm:mt-[36px] lg:mt-10">
+
+      <!-- Section 2: The Last Harvest UI & Environment (Exact 5-image sequence) -->
+      <section aria-label="The Last Harvest slot game artwork" class="w-full flex flex-col gap-8 sm:gap-[36px] lg:gap-10">
+        <img 
+          src="assets/images/game-art/last-harvest-reaper.jpg" 
+          alt="The Last Harvest reaper character and slot grid" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/last-harvest-logo.jpg" 
+          alt="The Last Harvest title screen" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/frame%201.png" 
+          alt="The Last Harvest slot reel frames" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/asset%201.png" 
+          alt="The Last Harvest slot symbols and icons" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/background%201.png" 
+          alt="The Last Harvest red graveyard environment background" 
+          class="w-full h-auto block select-none"
+        />
+      </section>
+
+      <!-- Section 3: 2x2 Sketch Scrolls -->
+      <section aria-label="Prop concept sketch scrolls" class="w-full grid grid-cols-2 gap-8 sm:gap-[36px] lg:gap-10">
+        <img 
+          src="assets/images/game-art/Group%2093.png" 
+          alt="Hat character sketch scroll" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/Group%2094.png" 
+          alt="Beast emblem sketch scroll" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/Group%2095.png" 
+          alt="Voodoo doll sketch scroll" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/Group%2096.png" 
+          alt="Top hat sketch scroll" 
+          class="w-full h-auto block select-none"
+        />
+      </section>
+
+      <!-- Section 4: Rendered Props Parchment -->
+      <section aria-label="Rendered game props sheet" class="w-full">
+        <img 
+          src="assets/images/game-art/Group%2097.png" 
+          alt="Rendered props sheet featuring hats, beast emblem, doll, and axe" 
+          class="w-full h-auto block select-none"
+        />
+      </section>
+
+      <!-- Section 5: Coins & Treasure Chest (Exact 3-image sequence) -->
+      <section aria-label="Treasure chest and gold coins" class="w-full flex flex-col gap-8 sm:gap-[36px] lg:gap-10">
+        <img 
+          src="assets/images/game-art/chest-sketch.jpg" 
+          alt="Pirate treasure chest concept sketch and emerald render" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/coin%201.png" 
+          alt="Pirate skull coins concept and rendering" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/tc%20x%201.png" 
+          alt="Emerald and gold pirate treasure chest with coin stages" 
+          class="w-full h-auto block select-none"
+        />
+      </section>
+
+      <!-- Section 6: Props, Key Box, Potions & Sci-Fi Helmets (Exact sequence) -->
+      <section aria-label="Game props and sci-fi helmets" class="w-full flex flex-col gap-8 sm:gap-[36px] lg:gap-10">
+        <img 
+          src="assets/images/game-art/chalices-sketch.jpg" 
+          alt="Three ornate chalice and skull goblet concept sketches" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/a47%201.png" 
+          alt="Skull goblet concept line art, grayscale, and gold render" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/key%20box%201.png" 
+          alt="Ornate dragon chest and wireframe blueprint" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/key%20box%20final%201.png" 
+          alt="Ornate dragon chest with glowing golden skull key" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/a49%201.png" 
+          alt="Snake venom potion bottle progression" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/eagle-potion.jpg" 
+          alt="Eagle skull toxic green potion flask" 
+          class="w-full h-auto block select-none"
+        />
+        <img 
+          src="assets/images/game-art/a50%201.png" 
+          alt="Three sci-fi astronaut helmets" 
+          class="w-full h-auto block select-none"
+        />
+        <div
+          id="astronaut-swap-card"
+          role="button"
+          tabindex="0"
+          aria-pressed="false"
+          aria-label="Toggle green-visor astronaut portrait"
+          class="group relative w-full cursor-pointer overflow-hidden select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8F45B]"
+        >
+          <img 
+            src="assets/images/game-art/a51%201.png" 
+            alt="Astronaut suit and three helmet variations" 
+            class="w-full h-auto block select-none transition-opacity duration-300 ease-out group-hover:opacity-0 group-[.is-revealed]:opacity-0"
+          />
+          <img 
+            src="assets/images/game-art/astronaut-portrait.jpg" 
+            alt="Sci-fi astronaut character portrait with green visor helmet" 
+            class="absolute inset-0 w-full h-full object-contain opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-[.is-revealed]:opacity-100 select-none pointer-events-none"
+          />
+        </div>
+      </section>
+
+      <!-- Section 7: Painting -->
+      <section id="painting" aria-label="Painting studies and character art" class="w-full flex flex-col items-center mt-10 sm:mt-14 lg:mt-16 scroll-mt-6 sm:scroll-mt-8">
+        <h2 class="font-abel font-normal text-[48px] sm:text-[62px] lg:text-[74px] tracking-[0.01em] text-[#D8F45B] text-center leading-none mb-8 sm:mb-12 lg:mb-14">
+          <span class="relative inline-block">
+            Painting
+            <svg
+              class="absolute -top-[0.18em] -right-[0.38em] w-[0.42em] h-[0.42em] text-white pointer-events-none select-none"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 0 C13.2 8.2 15.8 10.8 24 12 C15.8 13.2 13.2 15.8 12 24 C10.8 15.8 8.2 13.2 0 12 C8.2 10.8 10.8 8.2 12 0 Z"/>
+            </svg>
+          </span>
+        </h2>
+
+        <div class="w-full flex flex-col gap-8 sm:gap-[36px] lg:gap-10">
+          <img 
+            src="assets/images/game-art/painting-trees.jpg" 
+            alt="Snowy pine tree and dry twisted tree studies" 
+            class="w-full h-auto block select-none"
+          />
+          <img 
+            src="assets/images/game-art/2%2027.png" 
+            alt="Outdoor tree study and sunlit forest painting" 
+            class="w-full h-auto block select-none"
+          />
+          <img 
+            src="assets/images/game-art/4%2011.png" 
+            alt="Green hillside study and tall forest pillars painting" 
+            class="w-full h-auto block select-none"
+          />
+          <div class="w-[62%] sm:w-[50%] lg:w-[46%] max-w-[540px] mx-auto">
+            <img 
+              src="assets/images/game-art/god%20copy2%201.png" 
+              alt="Golden goddess sculpture digital painting" 
+              class="w-full h-auto block select-none"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation: Orange Next Work Button Only (Matches storyboard.html arrow design) -->
+      <nav aria-label="Game art page navigation" class="w-full mt-12 sm:mt-16 lg:mt-20 pt-6 sm:pt-8 border-t border-white/15 flex items-center justify-end">
+        <a 
+          href="illustrations.html" 
+          aria-label="Next work"
+          class="inline-flex items-center gap-3 text-[20px] sm:text-[24px] lg:text-[26px] font-semibold leading-none text-[#FA5D38] hover:text-[#ff7b5c] transition-colors duration-150"
+        >
+          <span>Next work</span>
+          <svg class="w-7 h-5 sm:w-8 sm:h-6 shrink-0" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+            <path fill="currentColor" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+          </svg>
+        </a>
+      </nav>
+
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const sheets = [
+        { src: 'assets/images/game-art/Group%20775-clean.png', alt: 'Character costume lineup A to D on parchment' },
+        { src: 'assets/images/game-art/Group%20698-clean.png', alt: 'Character full-body turnaround on parchment' },
+        { src: 'assets/images/game-art/Group%20697-clean.png', alt: 'Character head turnaround on parchment' }
+      ];
+
+      sheets.forEach(s => {
+        const pre = new Image();
+        pre.src = s.src;
+      });
+
+      const wrap = document.getElementById('first-section-wrap');
+      const stage = document.getElementById('first-section-stage');
+      const imgEl = document.getElementById('first-section-img');
+      const cursorArrow = document.getElementById('first-cursor-arrow');
+      const cursorSvg = document.getElementById('first-cursor-svg');
+      const prevBtn = document.getElementById('first-prev-btn');
+      const nextBtn = document.getElementById('first-next-btn');
+      if (!wrap || !stage || !imgEl) return;
+
+      let idx = 0;
+      let lastX = null;
+      let lastY = null;
+
+      function hideCursorArrow() {
+        wrap.classList.remove('is-pointer-active');
+        if (cursorArrow) cursorArrow.style.opacity = '0';
+      }
+
+      function updateArrowAt(clientX, clientY) {
+        if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+        const wrapRect = wrap.getBoundingClientRect();
+        const insideWrap = clientY >= wrapRect.top && clientY <= wrapRect.bottom && clientX >= wrapRect.left && clientX <= wrapRect.right;
+        if (!insideWrap) {
+          hideCursorArrow();
+          return;
+        }
+        const elUnder = document.elementFromPoint(clientX, clientY);
+        if (elUnder && elUnder.closest('button, a')) {
+          hideCursorArrow();
+          return;
+        }
+        const rect = stage.getBoundingClientRect();
+        const isLeft = clientX < (rect.left + rect.width / 2);
+
+        wrap.classList.add('is-pointer-active');
+        if (cursorArrow && cursorSvg) {
+          cursorArrow.style.opacity = '1';
+          cursorArrow.style.transform = `translate3d(${clientX - 24}px, ${clientY - 17}px, 0)`;
+          cursorSvg.style.transform = isLeft ? 'scaleX(-1)' : 'scaleX(1)';
+        }
+      }
+
+      function showSheet(nextIdx, direction) {
+        idx = (nextIdx + sheets.length) % sheets.length;
+        imgEl.classList.remove('ga-enter-next', 'ga-enter-prev');
+        void imgEl.offsetWidth;
+        imgEl.src = sheets[idx].src;
+        imgEl.alt = sheets[idx].alt;
+        imgEl.classList.add(direction === 'prev' ? 'ga-enter-prev' : 'ga-enter-next');
+      }
+
+      wrap.addEventListener('mousemove', (e) => {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        updateArrowAt(lastX, lastY);
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        lastX = null;
+        lastY = null;
+        hideCursorArrow();
+      });
+
+      window.addEventListener('scroll', () => {
+        if (lastX !== null && lastY !== null) {
+          updateArrowAt(lastX, lastY);
+        } else {
+          hideCursorArrow();
+        }
+      }, { passive: true });
+
+      wrap.addEventListener('click', (e) => {
+        if (e.target.closest('button, a')) return;
+        const rect = stage.getBoundingClientRect();
+        const isLeft = e.clientX < (rect.left + rect.width / 2);
+        const dir = isLeft ? 'prev' : 'next';
+        showSheet(idx + (dir === 'next' ? 1 : -1), dir);
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showSheet(idx - 1, 'prev');
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showSheet(idx + 1, 'next');
+        });
+      }
+
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          showSheet(idx + 1, 'next');
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showSheet(idx - 1, 'prev');
+        }
+      });
+    })();
+
+    (function() {
+      const toggleBtn = document.getElementById('ga-menu-toggle');
+      const closeBtn = document.getElementById('ga-menu-close');
+      const overlay = document.getElementById('ga-menu-overlay');
+      const wrap = document.getElementById('first-section-wrap');
+      const cursorArrow = document.getElementById('first-cursor-arrow');
+      if (!toggleBtn || !overlay) return;
+
+      let isOpen = false;
+
+      function setMenuOpen(open) {
+        isOpen = open;
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        if (open) {
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          overlay.classList.add('opacity-100', 'pointer-events-auto');
+          if (wrap) wrap.classList.remove('is-pointer-active');
+          if (cursorArrow) cursorArrow.style.opacity = '0';
+          document.body.style.overflow = 'hidden';
+        } else {
+          overlay.classList.remove('opacity-100', 'pointer-events-auto');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          document.body.style.overflow = '';
+        }
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(true);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => setMenuOpen(false));
+      }
+
+      overlay.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) {
+          setMenuOpen(false);
+        }
+      });
+    })();
+
+    (function() {
+      const card = document.getElementById('astronaut-swap-card');
+      if (!card) return;
+      function toggleAstronaut() {
+        const revealed = card.classList.toggle('is-revealed');
+        card.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggleAstronaut);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleAstronaut();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

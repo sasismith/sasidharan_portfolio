@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SASIDHARAN · Fine Artist & Illustrator</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            editorialItalic: ['"Newsreader"', '"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              coral: '#FA5D38',
+              coralHover: '#E84E29',
+              lime: '#CCE94E',
+              ground: '#DCF464',
+              dark: '#161616',
+              grayText: '#555562',
+              grayLabel: '#757580',
+              borderLight: '#EDEDF0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #161616;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-editorial-italic {
+      font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-variation-settings: 'opsz' 72;
+    }
+
+    @keyframes drawBrushUnderline {
+      0% {
+        clip-path: inset(-4px 100% -4px 0);
+      }
+      100% {
+        clip-path: inset(-4px 0% -4px 0);
+      }
+    }
+
+    .animate-draw-line {
+      clip-path: inset(-4px 100% -4px 0);
+      animation: drawBrushUnderline 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+      will-change: clip-path;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-draw-line {
+        clip-path: inset(-4px 0% -4px 0) !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#FA5D38] selection:text-white">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="w-full border-b border-[#EDEDF0] bg-white">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-16 py-4 sm:py-5 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#home" data-nav-target="home" class="flex items-center gap-3 group">
+        <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+          <!-- Large Coral Circle -->
+          <span class="w-[38px] h-[38px] rounded-full bg-[#FA5D38] block transition-transform duration-200 group-hover:scale-105"></span>
+          <!-- Small Lime Circle on top-right -->
+          <span class="w-[14px] h-[14px] rounded-full bg-[#CCE94E] absolute -top-0.5 right-0 block shadow-sm"></span>
+        </div>
+        <span class="font-extrabold text-[20px] tracking-[-0.01em] text-[#161616]">
+          SASIDHARAN
+        </span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav id="header-nav" class="hidden md:flex items-center gap-11">
+        <a href="#disciplines" data-nav-link="disciplines" class="group relative text-[15px] font-medium text-[#484852] hover:text-[#161616] transition-colors">
+          Work
+          <span class="nav-indicator absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-[#FA5D38] rounded-full transition-all duration-200 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"></span>
+        </a>
+        <a href="#about" data-nav-link="about" class="group relative text-[15px] font-medium text-[#484852] hover:text-[#161616] transition-colors">
+          About
+          <span class="nav-indicator absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-[#FA5D38] rounded-full transition-all duration-200 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"></span>
+        </a>
+        <a href="#contact" data-nav-link="contact" class="group relative text-[15px] font-medium text-[#484852] hover:text-[#161616] transition-colors">
+          Contact
+          <span class="nav-indicator absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-[#FA5D38] rounded-full transition-all duration-200 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"></span>
+        </a>
+      </nav>
+
+      <!-- Right CTA Button -->
+      <div>
+        <a href="#contact" data-nav-target="contact" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-[#161616] text-[14.5px] font-medium text-[#161616] hover:bg-[#161616] hover:text-white transition-all duration-200">
+          <span>Let's talk</span>
+          <svg class="w-3.5 h-3.5 stroke-[2.2] stroke-current fill-none -mr-0.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== HERO MAIN SECTION ==================== -->
+  <main id="home" class="w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-16 flex-1 flex flex-col justify-center py-6 sm:py-10 lg:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      
+      <!-- Left Column: Copy & Actions -->
+      <div class="lg:col-span-7 flex flex-col items-start z-10">
+        
+        <!-- Eyebrow Tagline -->
+        <div class="flex items-center gap-3 mb-6 sm:mb-8">
+          <span class="w-7 h-[2px] bg-[#FA5D38] rounded-full inline-block"></span>
+          <span class="text-[11.5px] sm:text-[12px] font-bold tracking-[0.16em] text-[#6E6E78] uppercase">
+            Fine Artist &amp; Illustrator &nbsp;·&nbsp; Chennai, India
+          </span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="text-[52px] sm:text-[68px] lg:text-[78px] xl:text-[84px] font-semibold tracking-[-0.03em] leading-[1.06] text-[#161616] mb-6">
+          Making ideas<br>
+          feel <span class="relative inline-block font-editorial-italic text-[1.04em] font-medium text-[#FA5D38] tracking-normal pr-1.5 align-baseline">
+            clearer.
+            <!-- Hand-drawn artist brush underline -->
+            <svg class="absolute -bottom-2.5 sm:-bottom-3 left-0 w-full h-[14px] sm:h-[16px] text-[#FA5D38] pointer-events-none overflow-visible animate-draw-line" viewBox="0 0 240 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 3 7 C 45 4, 125 3.5, 237 9.5 C 200 13.5, 120 15, 25 13 C 11 12.8 3 10.5 3 7 Z" fill="currentColor" fill-opacity="0.95"/>
+            </svg>
+          </span>
+        </h1>
+
+        <!-- Subheading Paragraph -->
+        <p class="text-[16px] sm:text-[17px] text-[#555562] leading-[1.65] max-w-[540px] mb-9 font-normal">
+          I create thoughtful illustrations and structured visual assets for<br class="hidden sm:inline"> digital products, stories, and the spaces in between.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-wrap items-center gap-6 sm:gap-8">
+          <!-- Primary CTA Button -->
+          <a href="#disciplines" data-nav-target="disciplines" class="inline-flex items-center gap-1.5 px-7 py-3.5 bg-[#FA5D38] hover:bg-[#E84E29] text-white text-[15px] font-medium rounded-full shadow-sm hover:shadow transition-all duration-200">
+            <span>Explore selected work</span>
+            <span class="text-[16px] leading-none ml-1">↓</span>
+          </a>
+
+          <!-- Secondary Link with Underline -->
+          <a href="#about" data-nav-target="about" class="group inline-flex flex-col text-[14.5px] sm:text-[15px] font-semibold text-[#161616] py-1 transition-colors">
+            <span>A little about me</span>
+            <span class="w-full h-[1.5px] bg-[#D4D4D8] mt-0.5 transition-colors group-hover:bg-[#161616]"></span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Character at Desk Illustration -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end items-center relative">
+        <div class="relative w-full max-w-[440px] sm:max-w-[490px] lg:max-w-[510px]">
+          <!-- Isolated Character Illustration -->
+          <img 
+            src="assets/images/hero-character.png" 
+            alt="Sasidharan working at his desk with lamp and laptop illustration" 
+            class="w-full h-auto object-contain block select-none pointer-events-none drop-shadow-sm"
+          />
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== STICKY NOTES CATEGORY SHOWCASE ==================== -->
+  <section id="disciplines" class="w-full bg-white py-12 sm:py-20 lg:py-24 border-t border-[#EDEDF0]">
+    <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+      
+      <!-- Sticky Notes Interactive Banner Container -->
+      <div class="relative w-full max-w-[1240px] mx-auto select-none">
+        
+        <!-- Active Banner Image (Swaps immediately on hover with zero delay, pure black text & minimal grey shadow) -->
+        <img 
+          id="sticky-banner-img"
+          src="assets/images/sticky-notes-banner.png?v=12" 
+          alt="Sasidharan's creative disciplines: Game art, Concept art, illustrations, icons, Art, Story Board" 
+          class="w-full h-auto block select-none pointer-events-none"
+        />
+
+        <!-- Interactive Hotspot Trigger Zones (Full coverage for immediate hover response) -->
+        <!-- Note 1: Game art -->
+        <a 
+          href="game-art.html"
+          aria-label="View Game Art showcase"
+          class="sticky-zone absolute cursor-pointer z-30 block" 
+          data-hover-src="assets/images/notes/banner-hover-1.png?v=12"
+          style="left: 3%; top: 4%; width: 21%; height: 62%;"
+        ></a>
+
+        <!-- Note 2: Concept art -->
+        <a 
+          href="game-art.html"
+          aria-label="View Concept Art showcase"
+          class="sticky-zone absolute cursor-pointer z-30 block" 
+          data-hover-src="assets/images/notes/banner-hover-2.png?v=12"
+          style="left: 19%; top: 34%; width: 18.5%; height: 62%;"
+        ></a>
+
+        <!-- Note 3: illustrations -->
+        <a 
+          href="illustrations.html"
+          aria-label="View Illustrations showcase"
+          class="sticky-zone absolute cursor-pointer z-30 block" 
+          data-hover-src="assets/images/notes/banner-hover-3.png?v=12"
+          style="left: 34%; top: 12%; width: 20%; height: 68%;"
+        ></a>
+
+        <!-- Note 4: icons -->
+        <a 
+          href="illustrations.html#icons"
+          aria-label="View Icons showcase"
+          class="sticky-zone absolute cursor-pointer z-30 block" 
+          data-hover-src="assets/images/notes/banner-hover-4.png?v=12"
+          style="left: 51%; top: 2%; width: 20%; height: 60%;"
+        ></a>
+
+        <!-- Note 5: Art -->
+        <a 
+          href="game-art.html#painting"
+          aria-label="View Art and Painting showcase"
+          class="sticky-zone absolute cursor-pointer z-30 block" 
+          data-hover-src="assets/images/notes/banner-hover-5.png?v=12"
+          style="left: 64%; top: 34%; width: 17%; height: 58%;"
+        ></a>
+
+        <!-- Note 6: Story Board -->
+        <a 
+          href="storyboard.html"
+          aria-label="View Story Board showcase"
+          class="sticky-zone absolute cursor-pointer z-30 block" 
+          data-hover-src="assets/images/notes/banner-hover-6.png?v=12"
+          style="left: 76%; top: 6%; width: 21%; height: 60%;"
+        ></a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Preload & Immediate Hover Script -->
+  <script>
+    (function() {
+      const banner = document.getElementById('sticky-banner-img');
+      const defaultSrc = 'assets/images/sticky-notes-banner.png?v=12';
+      
+      // Preload all hover states for instantaneous (0ms) response
+      const preloaded = {};
+      for (let i = 1; i <= 6; i++) {
+        const src = 'assets/images/notes/banner-hover-' + i + '.png?v=12';
+        const img = new Image();
+        img.src = src;
+        preloaded[src] = img;
+      }
+
+      document.querySelectorAll('.sticky-zone').forEach(zone => {
+        const hoverSrc = zone.getAttribute('data-hover-src');
+
+        // Immediate mouseenter (Zero transition delay)
+        zone.addEventListener('mouseenter', () => {
+          banner.src = hoverSrc;
+        });
+
+        // Immediate mouseleave
+        zone.addEventListener('mouseleave', () => {
+          banner.src = defaultSrc;
+        });
+
+        // Immediate touch for mobile
+        zone.addEventListener('touchstart', (e) => {
+          banner.src = hoverSrc;
+        }, { passive: true });
+      });
+
+      // Reset when touching outside on mobile
+      document.addEventListener('touchstart', (e) => {
+        if (!e.target.closest('.sticky-zone')) {
+          banner.src = defaultSrc;
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+  <!-- ==================== SECTION 3: A LITTLE ABOUT ME ==================== -->
+  <section id="about" class="w-full bg-white pt-16 sm:pt-20 lg:pt-24 pb-20 sm:pb-28 border-t border-[#EDEDF0]">
+    <div class="max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12">
+      
+      <!-- Top Row: Left Header & Right Illustration -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start mb-12 sm:mb-16">
+        
+        <!-- Left Content -->
+        <div class="md:col-span-6 flex flex-col justify-start">
+          <p class="text-[12.5px] sm:text-[13px] text-[#8E8E93] mb-4 font-normal tracking-wide">
+            The Person Behind The pixels
+          </p>
+          <h2 class="text-[34px] sm:text-[40px] lg:text-[44px] font-bold tracking-[-0.035em] leading-[1.1] text-[#161616] mb-[18px] sm:mb-[26px]">
+            A Little about me.
+          </h2>
+          <p class="text-[23px] sm:text-[26px] lg:text-[28px] font-bold text-[#161616] leading-[1.34] tracking-[-0.025em] max-w-[440px]">
+            Curious by nature. Artist<br class="hidden sm:inline">
+            by heart. Always looking<br class="hidden sm:inline">
+            for a fresh way to tell a<br class="hidden sm:inline">
+            story.
+          </p>
+        </div>
+
+        <!-- Right Illustration -->
+        <div class="md:col-span-6 flex justify-center md:justify-end items-end">
+          <div class="w-full max-w-[480px] lg:max-w-[530px]">
+            <img 
+              src="assets/images/about-illustration.png" 
+              alt="Sasidharan working at his desk with idea notes on the wall" 
+              class="w-full h-auto block select-none pointer-events-none"
+            />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Middle Row: Bio Paragraphs (right-aligned to the green box side) -->
+      <div class="flex justify-end w-full mb-16 sm:mb-20">
+        <div class="w-full max-w-[700px] lg:max-w-[730px] flex flex-col gap-4 text-[14px] sm:text-[14.5px] text-[#7E7E86] leading-[1.68] tracking-[0.02em] font-normal text-justify">
+          <p>
+            I'm Sasi Dharan, a Fine Artist and Illustrator based in Chennai, India. I have 4+ years of experience creating artwork and structured digital assets for web, device and print platforms.
+          </p>
+          <p>
+            My experience spot illustration, concept art, game art, icon's children's publishing and product illustration. I enjoy both the expressive side of making art and the craft of building clear, consistent visual assets with a team.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Rounded Lime Stats Card -->
+      <div id="about-stats-card" class="w-full bg-[#D9F263] rounded-[28px] sm:rounded-[36px] p-8 sm:p-12 lg:p-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          <!-- Card Left Column: Tagline & Headline -->
+          <div class="md:col-span-5 flex flex-col justify-start">
+            <span class="text-[10.5px] sm:text-[11px] font-bold tracking-[0.14em] text-[#161616] uppercase mb-2.5">
+              A LITTLE ABOUT ME
+            </span>
+            <h3 class="text-[32px] sm:text-[38px] lg:text-[42px] font-bold tracking-[0.02em] leading-[1.08] text-[#161616]">
+              Art with a<br>clear Purpose.
+            </h3>
+          </div>
+
+          <!-- Card Right Column: Mission statement & 3 Stats -->
+          <div class="md:col-span-7 flex flex-col justify-between h-full pt-1">
+            <p class="text-[15px] sm:text-[16.5px] font-semibold text-[#161616] leading-[1.6] mb-8 sm:mb-10 max-w-[620px]">
+              From scalable digital asset libraries to expressive illustrated worlds,I<br class="hidden sm:inline">
+              bring care to the craft and clarity to the details.
+            </p>
+            
+            <!-- 3 Stat Metrics Columns -->
+            <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-2">
+              <!-- Metric 1 -->
+              <div>
+                <div id="stat-num-1" class="text-[30px] sm:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
+                  0k+
+                </div>
+                <div class="text-[10.5px] sm:text-[11px] font-medium text-[#161616] leading-tight whitespace-nowrap">
+                  illustrations &amp; UI assets
+                </div>
+              </div>
+
+              <!-- Metric 2 -->
+              <div>
+                <div id="stat-num-2" class="text-[30px] sm:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
+                  0k+
+                </div>
+                <div class="text-[10.5px] sm:text-[11px] font-medium text-[#161616] leading-tight whitespace-nowrap">
+                  SVG icons maintained
+                </div>
+              </div>
+
+              <!-- Metric 3 -->
+              <div>
+                <div id="stat-num-3" class="text-[30px] sm:text-[36px] font-bold text-[#161616] leading-none mb-1.5">
+                  0%
+                </div>
+                <div class="text-[10.5px] sm:text-[11px] font-medium text-[#161616] leading-tight whitespace-nowrap">
+                  faster production via templates
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 3 Stats Counter Animation -->
+  <script>
+    (function() {
+      const sectionAbout = document.getElementById('about');
+      const statsCard = document.getElementById('about-stats-card') || (sectionAbout ? sectionAbout.querySelector('.bg-\\[\\#D9F263\\]') : null);
+      if (!sectionAbout || !statsCard) return;
+
+      const statElements = [
+        { el: document.getElementById('stat-num-1'), target: 2, suffix: 'k+' },
+        { el: document.getElementById('stat-num-2'), target: 7, suffix: 'k+' },
+        { el: document.getElementById('stat-num-3'), target: 20, suffix: '%' }
+      ];
+
+      let hasPlayed = false;
+      let observer = null;
+      let animationFrameId = null;
+
+      // Ensure all numbers start at 0 immediately on load
+      statElements.forEach(item => {
+        if (item.el) item.el.textContent = '0' + item.suffix;
+      });
+
+      // Polished ease-in-out easing for natural acceleration and smooth deceleration
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function cleanUpListeners() {
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+        statsCard.removeEventListener('mouseenter', onCardEnter);
+        statsCard.removeEventListener('pointerenter', onCardEnter);
+        window.removeEventListener('scroll', checkScrollVisibility);
+      }
+
+      function playAnimation() {
+        if (hasPlayed) return;
+        hasPlayed = true;
+
+        // Clean up all trigger listeners immediately so it plays only once per page load
+        cleanUpListeners();
+
+        const duration = 1400; // Moderate, clearly visible speed (1.4s)
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const ease = easeInOutCubic(progress);
+
+          statElements.forEach(item => {
+            if (!item.el) return;
+            const currentVal = Math.round(ease * item.target);
+            item.el.textContent = currentVal + item.suffix;
+          });
+
+          if (progress < 1) {
+            animationFrameId = requestAnimationFrame(update);
+          } else {
+            // Guarantee exact final target values on completion
+            statElements.forEach(item => {
+              if (item.el) item.el.textContent = item.target + item.suffix;
+            });
+            animationFrameId = null;
+          }
+        }
+
+        animationFrameId = requestAnimationFrame(update);
+      }
+
+      // Check if Section 3 is currently visible in viewport (used for refresh detection)
+      function isSectionInView() {
+        const rect = sectionAbout.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        return rect.top < windowHeight && rect.bottom > 0;
+      }
+
+      // Check if the green stats card is currently in viewport (used for scroll entrance)
+      function isCardInView() {
+        const rect = statsCard.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        return rect.top < (windowHeight - 30) && rect.bottom > 0;
+      }
+
+      function checkScrollVisibility() {
+        if (hasPlayed) return;
+        if (isCardInView()) {
+          playAnimation();
+        }
+      }
+
+      function onCardEnter() {
+        if (!hasPlayed) {
+          playAnimation();
+        }
+      }
+
+      // 1. Mouse/pointer entrance into the green card
+      statsCard.addEventListener('mouseenter', onCardEnter, { passive: true });
+      statsCard.addEventListener('pointerenter', onCardEnter, { passive: true });
+
+      // 2. Scroll detection for entering the green card
+      window.addEventListener('scroll', checkScrollVisibility, { passive: true });
+
+      // 3. IntersectionObserver for entering the green card
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hasPlayed) {
+              playAnimation();
+            }
+          });
+        }, { threshold: 0.15 });
+        observer.observe(statsCard);
+      }
+
+      // 4. Automatic trigger if page is refreshed while already positioned in Section 3
+      function checkInitialPosition() {
+        if (hasPlayed) return;
+        if (isSectionInView()) {
+          setTimeout(playAnimation, 200);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkInitialPosition);
+      } else {
+        checkInitialPosition();
+      }
+      window.addEventListener('load', checkInitialPosition);
+      window.addEventListener('pageshow', checkInitialPosition);
+
+      // Handle asynchronous scroll restoration across browser engines
+      [60, 150, 300, 500].forEach(delay => {
+        setTimeout(checkInitialPosition, delay);
+      });
+    })();
+  </script>
+
+  <!-- ==================== SECTION 4: MY JOURNEY ==================== -->
+  <section id="journey" class="w-full bg-white pt-0 sm:pt-[10px] lg:pt-[26px] pb-20 sm:pb-28">
+    <div class="max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12">
+      
+      <!-- Top Row: Eyebrow, Title & Right Description Note -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
+        <div>
+          <p class="text-[12px] sm:text-[12.5px] font-normal text-[#8E8E93] tracking-wide mb-2.5">
+            Place &amp; Project
+          </p>
+          <h2 class="text-[34px] sm:text-[40px] lg:text-[44px] font-bold tracking-[-0.035em] leading-[1.1] text-[#161616]">
+            My journey.
+          </h2>
+        </div>
+        <div class="text-left">
+          <p class="text-[12px] sm:text-[12.5px] text-[#7E7E86] leading-[1.45] font-normal text-left">
+            A few of the teams and creative environments<br>I've been part of.
+          </p>
+        </div>
+      </div>
+
+      <!-- Experience Table -->
+      <div class="w-full border-t border-[#EDEDF0]">
+        
+        <!-- Row 1: Syncfusion -->
+        <div class="py-6 sm:py-7 border-b border-[#EDEDF0]">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+            <div class="md:col-span-3 flex flex-col">
+              <h3 class="text-[17px] sm:text-[18px] font-bold text-[#161616] tracking-[-0.015em] leading-snug">
+                <a href="https://www.syncfusion.com/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 hover:text-[#FA5D38] transition-colors duration-150">
+                  <span>Syncfusion</span>
+                  <svg class="w-3.5 h-3.5 shrink-0 text-[#7E7E86] group-hover:text-[#FA5D38] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
+                  </svg>
+                </a>
+              </h3>
+              <span class="text-[12.5px] sm:text-[13px] text-[#7E7E86] font-normal mt-0.5">
+                Illustrator
+              </span>
+            </div>
+            <div class="md:col-span-7">
+              <p class="text-[12px] sm:text-[12.5px] text-[#7E7E86] font-normal leading-[1.6] tracking-[0.01em]">
+                Created 2000+ production-ready illustrations and UI assets, maintained a scalable library of 7000+ SVG icons, delivered 80+ structured PSD files, and developed reusable templates that reduced production time by 20%. Also produced annotated UI screenshots and technical illustrations, managed centralized assets and conducted visual QA.
+              </p>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <span class="text-[12px] sm:text-[12.5px] text-[#7E7E86] font-normal">
+                Present
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Innovaters -->
+        <div class="py-6 sm:py-7 border-b border-[#EDEDF0]">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+            <div class="md:col-span-3 flex flex-col">
+              <h3 class="text-[17px] sm:text-[18px] font-bold text-[#161616] tracking-[-0.015em] leading-snug">
+                Innovaters
+              </h3>
+              <span class="text-[12.5px] sm:text-[13px] text-[#7E7E86] font-normal mt-0.5">
+                Concept Artist
+              </span>
+            </div>
+            <div class="md:col-span-7">
+              <p class="text-[12px] sm:text-[12.5px] text-[#7E7E86] font-normal leading-[1.6] tracking-[0.01em]">
+                Delivered 100+ production-ready concept art pieces through rendering and overpainting, developing original artwork to establish mood, lighting, and visual direction for projects including Indian 2, Mantra, and Amaran, in collaboration with Indian art director T. Muthuraj.
+              </p>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <span class="text-[12px] sm:text-[12.5px] text-[#7E7E86] font-normal">
+                2023&mdash;2024
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Guardian Link.io -->
+        <div class="py-6 sm:py-7 border-b border-[#EDEDF0]">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+            <div class="md:col-span-3 flex flex-col">
+              <h3 class="text-[17px] sm:text-[18px] font-bold text-[#161616] tracking-[-0.015em] leading-snug">
+                <a href="https://www.beyondlife.club/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 hover:text-[#FA5D38] transition-colors duration-150">
+                  <span>Guardian Link.io</span>
+                  <svg class="w-3.5 h-3.5 shrink-0 text-[#7E7E86] group-hover:text-[#FA5D38] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
+                  </svg>
+                </a>
+              </h3>
+              <span class="text-[12.5px] sm:text-[13px] text-[#7E7E86] font-normal mt-0.5">
+                Game Artist
+              </span>
+            </div>
+            <div class="md:col-span-7">
+              <p class="text-[12px] sm:text-[12.5px] text-[#7E7E86] font-normal leading-[1.6] tracking-[0.01em]">
+                Worked as a Concept Artist and Game Artist at GuardianLink, contributing to JUMP.trade and BeyondLife.club NFT projects.Contributed to Amitabh Bachchan's exclusive NFT collection, creating visual assets inspired by iconic films and digital collectibles.Developed engaging character designs and game-ready illustrations, combining visual storytelling and creative concepts for immersive gaming experiences.
+              </p>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <span class="text-[12px] sm:text-[12.5px] text-[#7E7E86] font-normal">
+                2022&mdash;2023
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Learn With Comics -->
+        <div class="py-6 sm:py-7 border-b border-[#EDEDF0]">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+            <div class="md:col-span-3 flex flex-col">
+              <h3 class="text-[17px] sm:text-[18px] font-bold text-[#161616] tracking-[-0.015em] leading-snug">
+                Learn With Comics
+              </h3>
+              <span class="text-[12.5px] sm:text-[13px] text-[#7E7E86] font-normal mt-0.5">
+                Book Illustrator
+              </span>
+            </div>
+            <div class="md:col-span-7">
+              <p class="text-[12px] sm:text-[12.5px] text-[#7E7E86] font-normal leading-[1.6] tracking-[0.01em]">
+                Created 378+ children's book illustrations and cover artworks, developed expressive characters and collaborated with publishing teams on educational comic content.
+              </p>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <span class="text-[12px] sm:text-[12.5px] text-[#7E7E86] font-normal">
+                2021&mdash;2022
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Row: Education & Journey Illustration -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start mt-12 sm:mt-16">
+        
+        <!-- Left: Education -->
+        <div class="md:col-span-5 flex flex-col justify-start">
+          <h3 class="text-[22px] sm:text-[26px] font-bold text-[#161616] tracking-[-0.025em] mb-5 sm:mb-6">
+            Education
+          </h3>
+          <div class="flex flex-col">
+            <h4 class="text-[14.5px] sm:text-[15px] font-bold text-[#161616] tracking-[-0.01em] mb-1.5">
+              Bachelor of Fine Arts &mdash; Printmaking
+            </h4>
+            <p class="text-[13px] sm:text-[13.5px] text-[#7E7E86] font-normal leading-relaxed">
+              Government College of Fine Arts, Chennai<br>
+              2017&mdash;2021
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Illustration -->
+        <div class="md:col-span-7 flex justify-center md:justify-end items-center">
+          <div class="w-full max-w-[480px] lg:max-w-[520px]">
+            <img 
+              src="assets/images/journey-illustration.png" 
+              alt="My journey track illustration with school, bicycle, and trees" 
+              class="w-full h-auto block select-none pointer-events-none"
+            />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: SKETCHBOOK ==================== -->
+  <section id="sketchbook" class="w-full bg-white pt-16 sm:pt-20 lg:pt-24 pb-24 sm:pb-32 border-t border-[#EDEDF0]">
+    <div class="max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6 lg:gap-7 items-start">
+        
+        <!-- Left Column: Title, Subtitle, and Two Staggered Images (~54.5% width) -->
+        <div class="flex flex-col justify-start">
+          
+          <!-- Title & Subtitle Header -->
+          <div class="mb-5 sm:mb-6 lg:mb-7">
+            <h2 class="text-[34px] sm:text-[42px] lg:text-[46px] font-bold tracking-[-0.035em] leading-[1.08] text-[#161616] mb-2">
+              More from my sketchbook.
+            </h2>
+            <p class="text-[12px] sm:text-[13px] font-normal text-[#8E8E93] tracking-wide">
+              Explore By my discipline
+            </p>
+          </div>
+
+          <!-- Images 1 & 2 Staggered Row (equal horizontal gap-6 lg:gap-7) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-7 items-start">
+            
+            <!-- First Image: Bottom-left position, smaller landscape image (staggered lower) -->
+            <div class="w-full pt-0 sm:pt-6 lg:pt-8">
+              <div class="group relative w-full rounded-[18px] sm:rounded-[22px] overflow-hidden shadow-sm cursor-pointer">
+                <img 
+                  src="assets/images/sketchbook-1.jpg" 
+                  alt="Sketchbook expressions study" 
+                  class="w-full h-auto block select-none pointer-events-none transition-opacity duration-200 ease-out group-hover:opacity-0"
+                />
+                <img 
+                  src="assets/images/sketchbook-hover-1.png" 
+                  alt="Sketchbook character pose ink study" 
+                  class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 select-none pointer-events-none"
+                />
+              </div>
+            </div>
+
+            <!-- Second Image: Middle position, slightly higher than the first image -->
+            <div class="w-full pt-0">
+              <div class="group relative w-full rounded-[18px] sm:rounded-[22px] overflow-hidden shadow-sm cursor-pointer">
+                <img 
+                  src="assets/images/sketchbook-2.jpg" 
+                  alt="Sketchbook character ink drawing" 
+                  class="w-full h-auto block select-none pointer-events-none transition-opacity duration-200 ease-out group-hover:opacity-0"
+                />
+                <img 
+                  src="assets/images/sketchbook-hover-2.png" 
+                  alt="Sketchbook ink face study with pens" 
+                  class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 select-none pointer-events-none"
+                />
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right Column: Third Image (significantly larger, top-aligned) (~45.5% width) -->
+        <div class="w-full flex items-start">
+          <div class="group relative w-full rounded-[28px] sm:rounded-[36px] overflow-hidden shadow-sm cursor-pointer">
+            <img 
+              src="assets/images/sketchbook-3.jpg?v=3" 
+              alt="Open sketchbook with bird character sketches, pens and clips" 
+              class="w-full h-auto block select-none pointer-events-none transition-opacity duration-200 ease-out group-hover:opacity-0"
+            />
+            <img 
+              src="assets/images/sketchbook-hover-3.png" 
+              alt="Open red sketchbook with rooster ink sketches and pens" 
+              class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 select-none pointer-events-none"
+            />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: SKILL & TOOLS ==================== -->
+  <section id="skills" class="w-full bg-white pt-16 sm:pt-20 lg:pt-24 pb-24 sm:pb-32 border-t border-[#EDEDF0]">
+    <div class="max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <!-- Left Column: Title, Subtitle & Skill Pills -->
+        <div class="lg:col-span-7 flex flex-col justify-start">
+          
+          <!-- Heading & Subtitle -->
+          <div class="mb-6 sm:mb-8">
+            <h2 class="text-[34px] sm:text-[42px] lg:text-[46px] font-bold tracking-[-0.035em] leading-[1.08] text-[#161616] mb-2">
+              Skill &amp; Tools.
+            </h2>
+            <p class="text-[12px] sm:text-[13px] font-normal text-[#8E8E93] tracking-wide">
+              Things I’m good at
+            </p>
+          </div>
+
+          <!-- Skills Pills (5 Arranged Rows) -->
+          <div class="flex flex-col gap-3 sm:gap-3.5">
+            
+            <!-- Row 1 -->
+            <div class="flex flex-wrap gap-2.5 sm:gap-3 items-center">
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                concept Art
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Visual storytelling
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Charecter design
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Story board
+              </span>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="flex flex-wrap gap-2.5 sm:gap-3 items-center">
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Book illustration
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Game art
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Icons
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                illustration
+              </span>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="flex flex-wrap gap-2.5 sm:gap-3 items-center">
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Mate painting
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                2d animatic
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Graphic art
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Printmaking
+              </span>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="flex flex-wrap gap-2.5 sm:gap-3 items-center">
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Visual development
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Prop design
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Enviromental design
+              </span>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="flex flex-wrap gap-2.5 sm:gap-3 items-center">
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                AI Workflow
+              </span>
+              <span class="inline-flex items-center px-4 sm:px-[17px] py-2 sm:py-[8px] rounded-full border border-[#D1D1D6] text-[14px] sm:text-[15px] font-medium text-[#76767E] bg-white tracking-[-0.01em] select-none hover:border-[#161616] hover:text-[#161616] transition-colors duration-150">
+                Icon Interaction
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right Column: Illustration -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end items-start pt-4 lg:pt-0">
+          <div class="w-full max-w-[270px] sm:max-w-[305px] lg:max-w-[335px]">
+            <img 
+              src="assets/images/skills-tools-illustration.png?v=2" 
+              alt="Skills and tools illustration featuring smartphone, creative app gear, and cursor" 
+              class="w-full h-auto block select-none pointer-events-none"
+            />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7: NAVIGATION / MENU ==================== -->
+  <section id="menu-section" class="relative w-full bg-[#D8F45B] overflow-hidden select-none min-h-[380px] sm:min-h-[420px] flex items-center">
+    
+    <!-- Spider Rig (Hanging Silk Thread + Spider with Drop & Continuous Swing) -->
+    <div 
+      id="spider-container" 
+      class="absolute pointer-events-none select-none z-20 origin-top flex flex-col items-center" 
+      style="top: 0;"
+    >
+      <!-- Silk Thread: Anchored to top border -->
+      <div 
+        id="spider-thread" 
+        class="w-[1.2px] bg-[#161616]/55 origin-top mx-auto" 
+        style="height: 0px;"
+      ></div>
+
+      <!-- Spider Body: Vector SVG - Always 100% visible, sharp on all displays -->
+      <div 
+        id="spider-body" 
+        class="flex justify-center -mt-[1px] origin-top"
+      >
+        <svg 
+          id="spider-svg" 
+          viewBox="0 0 20 19" 
+          class="w-[20px] lg:w-[22px] h-auto block overflow-visible select-none pointer-events-none drop-shadow-sm" 
+          fill="none" 
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- 8 Spider Legs with distinct anatomical joints matching original graphic -->
+          <path class="spider-leg spider-leg-l1" d="M 7 4 C 5 0.5, 2 1, 1 3.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+          <path class="spider-leg spider-leg-r1" d="M 13 4 C 15 0.5, 18 1, 19 3.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+          
+          <path class="spider-leg spider-leg-l2" d="M 6 6 C 2 4.5, 0 6.5, 0 9.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+          <path class="spider-leg spider-leg-r2" d="M 14 6 C 18 4.5, 20 6.5, 20 9.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+          
+          <path class="spider-leg spider-leg-l3" d="M 6 8.5 C 1 9.5, 0.5 13, 2.5 15.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+          <path class="spider-leg spider-leg-r3" d="M 14 8.5 C 19 9.5, 19.5 13, 17.5 15.5" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+          
+          <path class="spider-leg spider-leg-l4" d="M 7 10.5 C 4.5 13.5, 4.5 16.5, 6 18" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+          <path class="spider-leg spider-leg-r4" d="M 13 10.5 C 15.5 13.5, 15.5 16.5, 14 18" stroke="#161616" stroke-width="1.3" stroke-linecap="round"/>
+
+          <!-- Spider Body & Head -->
+          <ellipse cx="10" cy="7.5" rx="4.2" ry="5.2" fill="#161616"/>
+          <circle cx="10" cy="3" r="2.2" fill="#161616"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-[1140px] lg:max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 py-8 sm:py-10 lg:py-12 flex flex-col md:flex-row items-center justify-between relative">
+      
+      <!-- Left Column: Animated Legs Illustration (Exact Frame 328.svg with natural kicking leg motion) -->
+      <div class="w-full md:w-[47%] lg:w-[45%] flex justify-center md:justify-start items-center">
+        <div class="w-full max-w-[360px] sm:max-w-[400px] md:max-w-[420px] lg:max-w-[470px] xl:max-w-[490px]">
+          <svg
+            id="menu-legs-svg"
+            viewBox="0 0 627 597"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Legs in striped socks emerging from scattered paper sheets"
+            class="w-full h-auto block select-none pointer-events-none"
+          >
+            <!-- Ground Cast Shadow -->
+            <path d="M478.382 298.498C439.106 369.197 593.967 453.368 407.685 476.925C384.064 479.913 323.318 461.215 295.467 461.215C224.283 461.215 111.429 472.437 143.972 418.572C102.856 405.244 39.6094 404.506 39.6094 388.273C39.6094 366.284 91.2297 332.163 102.45 298.498C140.66 291.515 228.35 324.309 278.073 324.309C409.772 324.309 478.382 263.172 478.382 298.498Z" fill="#BED753"/>
+
+            <!-- Back Paper Sheets -->
+            <path d="M499.234 281.337C478.339 280.143 429.832 255.965 408.191 244.025L388.984 219.665L336 252.5L358.192 286.561L459.682 294.77L461.5 319L499.234 281.337Z" fill="white" stroke-width="1.68327" stroke-linecap="round" stroke="#011020"/>
+            <path d="M459.475 292.709C443.804 294.947 387.089 288.729 355 284.5L335.055 319.393L367.89 321.632C370.875 327.005 362.666 361.681 358.188 378.347C397.59 388.496 446.246 377.601 465.648 370.885L459.475 292.709Z" fill="white" stroke-width="1.68327" stroke-linecap="round" stroke="#011020"/>
+            <path d="M90.2891 286.56C113.572 285.963 164.168 239.049 186.555 215.666L208.943 226.86L337 321L280.5 339L191.033 361.931L90.2891 286.56Z" fill="white" stroke-width="1.68327" stroke-linecap="square" stroke="#011020"/>
+            <path d="M177.603 415.662C145.365 417.453 72.1331 392.031 39.5469 379.096C57.2081 369.146 98.0529 338.052 120.142 293.277L226.109 320.142C223.124 345.515 197.901 398.946 177.603 415.662Z" fill="white" stroke-width="1.68327" stroke-linecap="square" stroke="#011020"/>
+            <path d="M474.616 366.41C464.169 379.096 396.26 382.081 391.782 382.081C382.827 383.022 364.917 379.986 356.709 378.35L348.5 399.245L396.26 464.915C463.721 460.736 510.934 440.786 526.107 431.334C501.63 410.439 481.581 379.345 474.616 366.41Z" fill="white" stroke-width="1.68327" stroke-linecap="square" stroke="#011020"/>
+            <path d="M128.352 318.648L184.32 333.573" stroke-width="4.4775" stroke-linecap="round" stroke="#CFCFCF"/>
+            <path d="M112.68 349.246L153.723 362.679" stroke-width="4.4775" stroke-linecap="round" stroke="#CFCFCF"/>
+            <path d="M382.078 321.635L434.316 323.874" stroke-width="4.4775" stroke-linecap="round" stroke="#CFCFCF"/>
+            <path d="M380.586 332.828L410.436 333.574" stroke-width="4.4775" stroke-linecap="round" stroke="#CFCFCF"/>
+            <circle cx="418.641" cy="427.6" r="20.895" stroke-width="1.4925" stroke="#F0F1F3"/>
+            <path d="M180.594 252.232L209.698 274.62" stroke-width="1.04475" stroke-linecap="round" stroke="#D2D2D2"/>
+            <path d="M161.188 270.143L215.664 308.201" stroke-width="1.04475" stroke-linecap="round" stroke="#D2D2D2"/>
+
+            <!-- Animated Right Leg -->
+            <g id="menu-leg-right">
+              <g id="menu-foot-right">
+                <path d="M454.921 214.586L443.785 222.097L401.048 165.41L397.336 167.914L391.911 159.871C387.302 153.038 389.105 143.761 395.939 139.152L402.744 134.562C404.111 133.64 405.966 134.001 406.888 135.367L456.129 208.37C457.512 210.42 456.971 213.203 454.921 214.586Z" fill="#011931" stroke-width="2.985" stroke-linecap="round" stroke="#011931"/>
+              </g>
+              <path d="M297.567 247.62L279.539 287.367L288.494 328.411H337.299L361.179 287.367L448.49 228.413L400.73 167.221L300.275 244.212C299.106 245.108 298.176 246.279 297.567 247.62Z" fill="white" stroke-width="2.985" stroke-linecap="round" stroke="#011931"/>
+              <path d="M302.06 249.969L277.781 300.798L285.244 328.41H336.556L360.436 286.62L447.001 227.666L402.973 172.443L304.741 246.684C303.597 247.549 302.677 248.675 302.06 249.969Z" fill="#FC6243"/>
+              <path d="M412.667 189.607L323.578 258.192C320.38 260.654 318.107 264.124 317.128 268.04L302.969 324.679V325.425" stroke-width="5.97" stroke-linecap="square" stroke="white"/>
+              <path d="M419.389 197.816L335.331 262.802C332.251 265.183 330.031 268.503 329.007 272.259L314.914 323.933V325.425" stroke-width="5.97" stroke-linecap="square" stroke="white"/>
+            </g>
+
+            <!-- Animated Left Leg -->
+            <g id="menu-leg-left">
+              <g id="menu-foot-left">
+                <path d="M276.856 164.981V178.414L205.962 182.145V186.623H196.261C188.018 186.623 181.336 179.941 181.336 171.698V163.489C181.336 161.84 182.672 160.504 184.321 160.504H272.378C274.851 160.504 276.856 162.509 276.856 164.981Z" fill="#011931" stroke-width="2.985" stroke-linecap="round" stroke="#011931"/>
+              </g>
+              <path d="M208.143 246.607L206.711 182.891L276.858 179.16V253.039L292.53 327.664H247.755L209.421 251.719C208.619 250.132 208.183 248.385 208.143 246.607Z" fill="white"/>
+              <path d="M214.853 247.278L213.422 182.145L282.823 179.906V253.039L298.494 327.664H255.212L216.194 252.518C215.352 250.897 214.894 249.104 214.853 247.278Z" fill="#FC6243"/>
+              <path d="M235.062 185.129L235.778 243.097C235.798 244.735 236.118 246.356 236.722 247.879L267.151 324.678L269.39 328.409" stroke-width="5.97" stroke-linecap="square" stroke="white"/>
+              <path d="M246.258 183.637L246.973 241.605C246.994 243.243 247.313 244.864 247.917 246.387L278.347 323.185L280.585 326.917" stroke-width="5.97" stroke-linecap="square" stroke="white"/>
+              <path d="M206.711 182.145L208.142 247.278C208.183 249.104 208.641 250.897 209.483 252.518L248.501 327.664H297.753L282.082 253.039V179.16L206.711 182.145Z" stroke-width="2.985" stroke-linecap="round" stroke="#011931"/>
+            </g>
+
+            <!-- Front Foreground Paper Sheet (masks leg bases naturally) -->
+            <path d="M367.9 320.141L229.097 316.41C210.59 386.856 172.134 428.845 155.219 441.034L311.931 454.466C357.303 405.512 368.149 344.519 367.9 320.141Z" fill="white" stroke-width="1.68327" stroke-linecap="square" stroke="#011020"/>
+            <path d="M227.602 373.125L279.839 375.364" stroke-width="4.4775" stroke-linecap="round" stroke="#CFCFCF"/>
+            <path d="M233.57 355.215L311.927 356.707" stroke-width="4.4775" stroke-linecap="round" stroke="#CFCFCF"/>
+            <path d="M237.305 336.559L335.063 338.051" stroke-width="4.4775" stroke-linecap="round" stroke="#CFCFCF"/>
+            <path d="M255.219 423.374L295.516 414.916V440.289L255.219 423.374Z" stroke-width="2.985" stroke-linecap="round" stroke="#F0F1F3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Column: Navigation Links -->
+      <div class="w-full md:w-[50%] lg:w-[48%] flex flex-col items-start justify-center md:pl-10 lg:pl-14 md:translate-x-[50px] mt-8 md:mt-0">
+        <nav class="flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
+          
+          <!-- 1. Work (Active with Underline) -->
+          <a href="#disciplines" id="nav-link-work" data-nav-target="disciplines" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.02em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">
+              <span>Work</span>
+              <span class="block w-[105%] h-[2px] bg-[#161616] mt-1.5 sm:mt-2 rounded-full"></span>
+            </span>
+          </a>
+
+          <!-- 2. About -->
+          <a href="#about" id="nav-link-about" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.02em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">About</span>
+          </a>
+
+          <!-- 3. CONTACT -->
+          <a href="#contact" id="nav-link-contact" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">CONTACT</span>
+          </a>
+
+          <!-- 4. CAREERS -->
+          <a href="#journey" id="nav-link-careers" class="menu-nav-item relative inline-flex items-center text-[38px] sm:text-[44px] md:text-[48px] lg:text-[52px] font-bold text-[#161616] tracking-[-0.01em] leading-[1.05]">
+            <svg class="menu-nav-arrow" viewBox="0 0 264 194" fill="none" aria-hidden="true">
+              <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
+            </svg>
+            <span class="menu-nav-label inline-block">CAREERS</span>
+          </a>
+
+        </nav>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== SECTION 8: CONTACT / FOOTER (LAST SECTION) ==================== -->
+  <section id="contact" class="relative w-full bg-white overflow-hidden select-none min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] flex items-center">
+    
+    <!-- Main Container (Aligned to exact grid of My journey: max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12) -->
+    <div class="w-full max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12 py-12 sm:py-16 lg:py-20 flex flex-col lg:flex-row items-center justify-between relative gap-10 lg:gap-8">
+      
+      <!-- Left Column: Copy & Actions (Aligned like My journey) -->
+      <div class="w-full lg:w-auto lg:max-w-[560px] flex flex-col items-start justify-center text-left">
+        
+        <!-- Eyebrow Tag -->
+        <p class="text-[13px] sm:text-[14px] font-medium text-[#8E8E93] tracking-normal mb-3 sm:mb-4">
+          Have a good idea?
+        </p>
+
+        <!-- Main Heading -->
+        <h2 class="text-[38px] sm:text-[44px] lg:text-[48px] xl:text-[52px] font-bold text-black tracking-[-0.035em] leading-[1.1] mb-3.5 sm:mb-4">
+          Let’s make<br>something lovely.
+        </h2>
+
+        <!-- Description Subtitle -->
+        <p class="text-[13px] sm:text-[14px] font-normal text-[#76767E] leading-[1.5] mb-6 sm:mb-7 max-w-[460px]">
+          Have a project, collaboration or creative opportunity in mind?<br class="hidden sm:inline">
+          I’d love to hear about it.
+        </p>
+
+        <!-- Pill Action Buttons (Increased Text & Prominent Badge Size) -->
+        <div class="flex flex-wrap gap-2.5 sm:gap-3 items-center">
+          <a 
+            id="contact-email-link"
+            href="contact.html" 
+            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase select-none hover:border-black hover:text-black transition-colors duration-150"
+          >
+            EMAIL ME
+          </a>
+          <a 
+            href="https://www.behance.net/sasismith46" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase select-none hover:border-black hover:text-black transition-colors duration-150"
+          >
+            BEHANCE
+          </a>
+          <a 
+            href="https://www.linkedin.com/in/sasi-dharan-2146651b4/" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase select-none hover:border-black hover:text-black transition-colors duration-150"
+          >
+            LINKEDIN
+          </a>
+          <a 
+            href="https://chromachambers.etsy.com/" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="inline-flex items-center justify-center h-[32px] sm:h-[36px] px-4 sm:px-5 rounded-full border border-[#BCBAB5] text-[12px] sm:text-[13px] font-bold text-[#76767E] tracking-[0.05em] uppercase select-none hover:border-black hover:text-black transition-colors duration-150"
+          >
+            SHOP
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Pencil & Drawing Illustration (Increased Size) -->
+      <div class="w-full lg:w-auto flex justify-center lg:justify-end items-center">
+        <div class="w-full max-w-[380px] sm:max-w-[440px] md:max-w-[480px] lg:w-[480px] xl:w-[540px]">
+          <img 
+            src="assets/images/contact-illustration.png" 
+            alt="Pencil drawing illustration" 
+            class="w-full h-auto block select-none pointer-events-none"
+          />
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+  <style>
+    #spider-container {
+      left: 42%;
+    }
+    @media (min-width: 1024px) {
+      #spider-container {
+        left: calc(50% - 60px);
+      }
+    }
+
+    /* Continuous natural pendulum swing animation */
+    @keyframes spiderPendulumSwing {
+      0% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(2.8deg);
+      }
+      50% {
+        transform: rotate(0deg);
+      }
+      75% {
+        transform: rotate(-2.8deg);
+      }
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes spiderBodyTilt {
+      0% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(3.8deg);
+      }
+      50% {
+        transform: rotate(0deg);
+      }
+      75% {
+        transform: rotate(-3.8deg);
+      }
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    .spider-swinging {
+      animation: spiderPendulumSwing 3.4s ease-in-out infinite !important;
+      transform-origin: top center !important;
+    }
+
+    .spider-swinging #spider-body {
+      animation: spiderBodyTilt 3.4s ease-in-out infinite !important;
+      transform-origin: top center !important;
+    }
+
+    /* Section 7 menu link hover animation: slide label right & reveal left arrow */
+    .menu-nav-arrow {
+      position: absolute;
+      left: 0;
+      top: 0.24em;
+      width: 0.76em;
+      height: 0.56em;
+      opacity: 0;
+      transform: translateX(-0.35em);
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .menu-nav-label {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .menu-nav-item:hover .menu-nav-arrow,
+    .menu-nav-item:focus-visible .menu-nav-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .menu-nav-item:hover .menu-nav-label,
+    .menu-nav-item:focus-visible .menu-nav-label {
+      opacity: 0.7;
+      transform: translateX(1.05em);
+    }
+  </style>
+
+  <!-- Section 7 Spider Thread Descent & Continuous Swing Script -->
+  <script>
+    (function() {
+      const menuSection = document.getElementById('menu-section');
+      const spiderContainer = document.getElementById('spider-container');
+      const spiderThread = document.getElementById('spider-thread');
+      const spiderBody = document.getElementById('spider-body');
+
+      if (!menuSection || !spiderContainer || !spiderThread || !spiderBody) return;
+
+      let hasAnimated = false;
+      let observer = null;
+      let swingStartTime = null;
+
+      // Base anatomical geometry for left legs (mirrored automatically for right legs)
+      // Each leg: [x0, y0, c1x, c1y, c2x, c2y, ex, ey, lag, dxScale, dyScale]
+      const legSpecs = [
+        { side: 'l', sel: '.spider-leg-l1', pts: [7, 4,   5, 0.5,   2, 1,     1, 3.5],  lag: 0.00, dx: 1.6, dy: 1.4 },
+        { side: 'r', sel: '.spider-leg-r1', pts: [7, 4,   5, 0.5,   2, 1,     1, 3.5],  lag: 0.02, dx: 1.6, dy: 1.4 },
+        { side: 'l', sel: '.spider-leg-l2', pts: [6, 6,   2, 4.5,   0, 6.5,   0, 9.5],  lag: 0.04, dx: 2.0, dy: 1.8 },
+        { side: 'r', sel: '.spider-leg-r2', pts: [6, 6,   2, 4.5,   0, 6.5,   0, 9.5],  lag: 0.06, dx: 2.0, dy: 1.8 },
+        { side: 'l', sel: '.spider-leg-l3', pts: [6, 8.5, 1, 9.5,   0.5, 13, 2.5, 15.5], lag: 0.08, dx: 2.5, dy: 1.5 },
+        { side: 'r', sel: '.spider-leg-r3', pts: [6, 8.5, 1, 9.5,   0.5, 13, 2.5, 15.5], lag: 0.10, dx: 2.5, dy: 1.5 },
+        { side: 'l', sel: '.spider-leg-l4', pts: [7, 10.5, 4.5, 13.5, 4.5, 16.5, 6, 18], lag: 0.12, dx: 2.8, dy: 1.1 },
+        { side: 'r', sel: '.spider-leg-r4', pts: [7, 10.5, 4.5, 13.5, 4.5, 16.5, 6, 18], lag: 0.14, dx: 2.8, dy: 1.1 }
+      ].map(spec => ({
+        ...spec,
+        el: spiderBody.querySelector(spec.sel)
+      }));
+
+      function updateSpiderLegs(swingPhase, dropLift, swingBlend) {
+        for (let i = 0; i < legSpecs.length; i++) {
+          const leg = legSpecs[i];
+          if (!leg.el) continue;
+
+          const p = leg.pts;
+          // Phase-lagged swing wave: +drag pushes legs right (when body swings left), -drag pushes left
+          const theta = 2 * Math.PI * (swingPhase - leg.lag);
+          const drag = Math.cos(theta) * swingBlend;
+          const secondaryRipple = Math.sin(theta * 2 + i * 0.9) * 0.55 * swingBlend;
+
+          // +worldDx pushes legs rightward in world space
+          const worldDx = drag * leg.dx;
+          // Convert worldDx into left-template local space (negative = outward, positive = inward)
+          const localDx = leg.side === 'l' ? worldDx : -worldDx;
+          // Trailing outward legs flare slightly up; leading inward legs tuck slightly down
+          const localDy = (localDx * 0.38) + secondaryRipple * leg.dy - dropLift * 2.2;
+
+          const c1x = p[2] + localDx * 0.35;
+          const c1y = p[3] + localDy * 0.45;
+          const c2x = p[4] + localDx * 0.72;
+          const c2y = p[5] + localDy * 0.80;
+          const ex  = p[6] + localDx;
+          const ey  = p[7] + localDy;
+
+          const fx = leg.side === 'l'
+            ? (x) => x.toFixed(2)
+            : (x) => (20 - x).toFixed(2);
+
+          leg.el.setAttribute(
+            'd',
+            `M ${fx(p[0])} ${p[1]} C ${fx(c1x)} ${c1y.toFixed(2)}, ${fx(c2x)} ${c2y.toFixed(2)}, ${fx(ex)} ${ey.toFixed(2)}`
+          );
+        }
+      }
+
+      function runLegSwingLoop(now) {
+        if (!swingStartTime) swingStartTime = now;
+        const elapsed = now - swingStartTime;
+        const cycleMs = 3400;
+        const phase = (elapsed % cycleMs) / cycleMs;
+        const swingBlend = Math.min(elapsed / 450, 1);
+        updateSpiderLegs(phase, 0, swingBlend);
+        requestAnimationFrame(runLegSwingLoop);
+      }
+
+      // Calculate target resting position of spider aligned with reference gap between About and CONTACT
+      function getSpiderTargetY() {
+        const aboutLink = document.getElementById('nav-link-about');
+        const contactLink = document.getElementById('nav-link-contact');
+        if (aboutLink && contactLink) {
+          const sectionRect = menuSection.getBoundingClientRect();
+          const aboutRect = aboutLink.getBoundingClientRect();
+          const contactRect = contactLink.getBoundingClientRect();
+          const gapCenter = (aboutRect.bottom + contactRect.top) / 2;
+          const target = gapCenter - sectionRect.top - 8;
+          if (target > 60 && target < 350) {
+            return target;
+          }
+        }
+        return window.innerWidth >= 1024 ? 154 : (window.innerWidth >= 640 ? 128 : 102);
+      }
+
+      function cleanUpListeners() {
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+        menuSection.removeEventListener('mouseenter', onMouseEnter);
+        menuSection.removeEventListener('pointerenter', onMouseEnter);
+        window.removeEventListener('scroll', checkVisibility);
+      }
+
+      // Natural silk-thread physics easing: smooth acceleration, elegant deceleration, and subtle settle
+      function spiderDropEase(t) {
+        if (t < 0.82) {
+          const p = t / 0.82;
+          return (1 - Math.pow(1 - p, 3)) * 1.018;
+        } else {
+          const p = (t - 0.82) / 0.18;
+          return 1.018 - (0.018 * Math.sin(p * Math.PI * 0.5));
+        }
+      }
+
+      function animateSpider() {
+        if (hasAnimated) return;
+        hasAnimated = true;
+        cleanUpListeners();
+
+        const targetY = getSpiderTargetY();
+        const duration = 1350; // ms
+        let startTime = null;
+
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const t = Math.min(elapsed / duration, 1);
+
+          const progress = spiderDropEase(t);
+          const currentY = targetY * progress;
+
+          spiderThread.style.height = currentY.toFixed(1) + 'px';
+
+          // Subtle air-lift during descent that eases smoothly to 0 as spider settles
+          const dropLift = Math.sin(t * Math.PI) * (1 - t * 0.35);
+          updateSpiderLegs(0, dropLift, 0);
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            spiderThread.style.height = targetY.toFixed(1) + 'px';
+            // Start continuous gentle swinging animation seamlessly
+            spiderContainer.classList.add('spider-swinging');
+            swingStartTime = timestamp;
+            requestAnimationFrame(runLegSwingLoop);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      function triggerDropAnimation() {
+        if (!hasAnimated) {
+          animateSpider();
+        }
+      }
+
+      function onMouseEnter() {
+        triggerDropAnimation();
+      }
+
+      // 1. Mouse/pointer entrance trigger
+      menuSection.addEventListener('mouseenter', onMouseEnter, { passive: true });
+      menuSection.addEventListener('pointerenter', onMouseEnter, { passive: true });
+
+      // 2. Scroll detection trigger
+      function checkVisibility() {
+        if (hasAnimated) return;
+        const rect = menuSection.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < windowHeight && rect.bottom > 0) {
+          triggerDropAnimation();
+        }
+      }
+      window.addEventListener('scroll', checkVisibility, { passive: true });
+
+      // 3. IntersectionObserver trigger for arrival
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hasAnimated) {
+              triggerDropAnimation();
+            }
+          });
+        }, { threshold: 0.05 });
+        observer.observe(menuSection);
+      }
+
+      // 4. Automatic trigger if page is refreshed while already positioned in Section 7
+      function checkInitialPosition() {
+        if (hasAnimated) return;
+        const rect = menuSection.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < windowHeight && rect.bottom > 0) {
+          setTimeout(triggerDropAnimation, 200);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkInitialPosition);
+      } else {
+        checkInitialPosition();
+      }
+      window.addEventListener('load', checkInitialPosition);
+    })();
+  </script>
+
+  <!-- Header Navigation Active Indicator Script -->
+  <script>
+    (function() {
+      const navLinks = Array.from(document.querySelectorAll('#header-nav [data-nav-link]'));
+      if (!navLinks.length) return;
+
+      const sections = [
+        { id: null, el: document.getElementById('home') },
+        { id: 'disciplines', el: document.getElementById('disciplines') },
+        { id: 'about', el: document.getElementById('about') },
+        { id: 'contact', el: document.getElementById('contact') }
+      ].filter(s => s.el);
+
+      let lockScrollSpyUntil = 0;
+
+      function setActiveNav(targetId) {
+        navLinks.forEach(link => {
+          const isMatch = Boolean(targetId) && link.getAttribute('data-nav-link') === targetId;
+          const indicator = link.querySelector('.nav-indicator');
+
+          if (isMatch) {
+            link.classList.remove('font-medium', 'text-[#484852]', 'hover:text-[#161616]');
+            link.classList.add('font-semibold', 'text-[#161616]');
+            if (indicator) {
+              indicator.classList.remove('opacity-0', 'scale-x-0');
+              indicator.classList.add('opacity-100', 'scale-x-100');
+            }
+          } else {
+            link.classList.remove('font-semibold', 'text-[#161616]');
+            link.classList.add('font-medium', 'text-[#484852]', 'hover:text-[#161616]');
+            if (indicator) {
+              indicator.classList.remove('opacity-100', 'scale-x-100');
+              indicator.classList.add('opacity-0', 'scale-x-0');
+            }
+          }
+        });
+      }
+
+      // Click handlers on header nav links and section shortcuts
+      document.querySelectorAll('[data-nav-link], [data-nav-target]').forEach(el => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-nav-link') || el.getAttribute('data-nav-target');
+          lockScrollSpyUntil = Date.now() + 950;
+          setActiveNav(navLinks.some(l => l.getAttribute('data-nav-link') === target) ? target : null);
+        });
+      });
+
+      // Sync active link on hash navigation (e.g. returning to index.html#disciplines)
+      function syncFromHash() {
+        const hash = (window.location.hash || '').replace('#', '');
+        if (hash && navLinks.some(l => l.getAttribute('data-nav-link') === hash)) {
+          lockScrollSpyUntil = Date.now() + 600;
+          setActiveNav(hash);
+        } else {
+          setActiveNav(null);
+        }
+      }
+
+      // Update active indicator on manual scroll (disabled when outside Work/About/Contact)
+      function onScroll() {
+        if (Date.now() < lockScrollSpyUntil) return;
+        const scrollProbe = window.scrollY + 180;
+        let current = null;
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          current = 'contact';
+        } else {
+          for (let i = 0; i < sections.length; i++) {
+            const sec = sections[i];
+            if (sec.el.offsetTop <= scrollProbe) {
+              current = sec.id;
+            }
+          }
+        }
+        setActiveNav(current);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('hashchange', syncFromHash);
+      syncFromHash();
+    })();
+
+    // Section 7 Illustration: Natural kicking/dangling motion on the character legs only
+    (function() {
+      const legL = document.getElementById('menu-leg-left');
+      const legR = document.getElementById('menu-leg-right');
+      const footL = document.getElementById('menu-foot-left');
+      const footR = document.getElementById('menu-foot-right');
+      if (!legL || !legR) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let startTime = null;
+      let animFrameId = null;
+
+      function animateLegs(now) {
+        if (!startTime) startTime = now;
+        const t = (now - startTime) / 1000;
+
+        // Relaxed asynchronous leg kicking rhythm matching flat vector style
+        const waveL = Math.sin(t * 1.45) * 3.1 + Math.sin(t * 2.9 - 0.5) * 0.9;
+        const waveR = Math.sin(t * 1.45 + 2.05) * 3.4 + Math.sin(t * 2.9 + 1.4) * 0.95;
+
+        // Subtle delayed shoe follow-through locked within sock cuffs
+        const ankleL = Math.sin(t * 1.45 - 0.65) * 1.3;
+        const ankleR = Math.sin(t * 1.45 + 1.4) * 1.3;
+
+        legL.setAttribute('transform', 'rotate(' + waveL.toFixed(2) + ' 273 336)');
+        legR.setAttribute('transform', 'rotate(' + waveR.toFixed(2) + ' 312 336)');
+        if (footL) footL.setAttribute('transform', 'rotate(' + ankleL.toFixed(2) + ' 242 181)');
+        if (footR) footR.setAttribute('transform', 'rotate(' + ankleR.toFixed(2) + ' 425 198)');
+
+        animFrameId = requestAnimationFrame(animateLegs);
+      }
+
+      const menuSec = document.getElementById('menu-section');
+      if ('IntersectionObserver' in window && menuSec) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (!animFrameId) animFrameId = requestAnimationFrame(animateLegs);
+            } else if (animFrameId) {
+              cancelAnimationFrame(animFrameId);
+              animFrameId = null;
+            }
+          });
+        }, { threshold: 0.02 });
+        obs.observe(menuSec);
+      } else {
+        animFrameId = requestAnimationFrame(animateLegs);
+      }
+    })();
+  </script>
+</body>
+</html>
