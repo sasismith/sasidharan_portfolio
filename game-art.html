@@ -288,12 +288,12 @@
             class="w-full h-auto block select-none pointer-events-none"
           />
 
-          <!-- Touch / Fallback Controls using Attached White Arrow -->
+          <!-- Touch / Fallback Controls using Attached White Arrow (Mobile & Tablet) -->
           <button
             id="first-prev-btn"
             type="button"
             aria-label="Previous character sheet"
-            class="md:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-black/50 rounded-full shadow-sm"
+            class="lg:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-black/50 rounded-full shadow-sm"
           >
             <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
               <path fill="#FFFFFF" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
@@ -303,7 +303,7 @@
             id="first-next-btn"
             type="button"
             aria-label="Next character sheet"
-            class="md:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-black/50 rounded-full shadow-sm"
+            class="lg:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-black/50 rounded-full shadow-sm"
           >
             <svg class="w-6 h-4" viewBox="0 0 264 194" fill="none" aria-hidden="true">
               <path fill="#FFFFFF" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
@@ -555,7 +555,10 @@
       }
 
       function updateArrowAt(clientX, clientY) {
-        if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+        if (window.innerWidth < 1024 || (window.matchMedia && !window.matchMedia('(pointer: fine)').matches)) {
+          hideCursorArrow();
+          return;
+        }
         const wrapRect = wrap.getBoundingClientRect();
         const insideWrap = clientY >= wrapRect.top && clientY <= wrapRect.bottom && clientX >= wrapRect.left && clientX <= wrapRect.right;
         if (!insideWrap) {
@@ -606,6 +609,12 @@
           hideCursorArrow();
         }
       }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth < 1024) {
+          hideCursorArrow();
+        }
+      });
 
       wrap.addEventListener('click', (e) => {
         if (e.target.closest('button, a')) return;

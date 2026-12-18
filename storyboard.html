@@ -239,12 +239,12 @@
 
     <!-- Header Title & Brush Row (Centered work-page container matching illustrations.html & game-art.html) -->
     <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6 lg:pt-[2.8vw]">
-      <div class="w-full flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-[5%]">
+      <div class="w-full flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-[3.5%] lg:gap-[5%]">
 
         <!-- Left Editorial Title & Subtitle -->
         <div class="w-full md:w-auto shrink-0 text-left">
           <h1
-            class="font-light text-[#161616] text-[26px] sm:text-[30px] md:text-[clamp(20px,2.45vw,38px)] leading-[1.16] tracking-[-0.015em]">
+            class="font-light text-[#161616] text-[26px] sm:text-[30px] md:text-[30px] lg:text-[clamp(20px,2.45vw,38px)] leading-[1.16] tracking-[-0.015em]">
             Storyboards<br>
             for<br>
             film,motiongraphics,<br>
@@ -258,7 +258,7 @@
         </div>
 
         <!-- Brush Graphic Header (Orange Vector-orange.png) -->
-        <div class="w-[82%] sm:w-[74%] md:w-[58%] max-w-[780px] md:ml-auto">
+        <div class="w-[82%] sm:w-[74%] md:w-[53%] lg:w-[58%] max-w-[780px] md:ml-auto">
           <img src="assets/images/storyboard/Vector-orange.png" alt="Story Board brush stroke"
             class="w-full h-auto block select-none pointer-events-none" />
         </div>
@@ -309,16 +309,16 @@
             style="width: 122.85%; max-width: none; margin-left: -11.79%;"
             class="h-auto block select-none pointer-events-none" />
 
-          <!-- Touch / Fallback Left & Right Controls (hidden on fine-pointer hover where cursor arrow is active) -->
+          <!-- Touch / Fallback Left & Right Controls (Mobile & Tablet) -->
           <button id="storyboard-prev-btn" type="button" aria-label="Previous storyboard"
-            class="md:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/80 rounded-full shadow-sm">
+            class="lg:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/80 rounded-full shadow-sm">
             <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
               <path fill="#161616"
                 d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
             </svg>
           </button>
           <button id="storyboard-next-btn" type="button" aria-label="Next storyboard"
-            class="md:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/80 rounded-full shadow-sm">
+            class="lg:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/80 rounded-full shadow-sm">
             <svg class="w-6 h-4" viewBox="0 0 264 194" fill="none" aria-hidden="true">
               <path fill="#161616"
                 d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
@@ -340,7 +340,7 @@
     <section aria-label="Core concept idea storyboard" class="w-full mt-12 sm:mt-16 lg:mt-20 pt-10 sm:pt-14 lg:pt-16 border-t border-[#EDEDF0]">
       <!-- Abel Typography Copy Block -->
       <div class="w-full max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-12 mb-10 sm:mb-14 lg:mb-16 font-abel text-[#161616]">
-        <h2 class="text-[32px] sm:text-[40px] lg:text-[46px] font-normal tracking-[-0.01em] leading-[1.15] mb-4 sm:mb-5">
+        <h2 class="text-[32px] sm:text-[30px] md:text-[30px] lg:text-[46px] font-normal tracking-[-0.01em] leading-[1.15] mb-4 sm:mb-5">
           Core concept idea
         </h2>
 
@@ -367,16 +367,16 @@
               alt="Core concept idea storyboard frame 1"
               class="w-full h-auto block select-none pointer-events-none" />
 
-            <!-- Touch / Fallback Controls -->
+            <!-- Touch / Fallback Controls (Mobile & Tablet) -->
             <button id="sb2-prev-btn" type="button" aria-label="Previous storyboard frame"
-              class="md:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm">
+              class="lg:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm">
               <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
                 <path fill="#161616"
                   d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
               </svg>
             </button>
             <button id="sb2-next-btn" type="button" aria-label="Next storyboard frame"
-              class="md:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm">
+              class="lg:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm">
               <svg class="w-6 h-4" viewBox="0 0 264 194" fill="none" aria-hidden="true">
                 <path fill="#161616"
                   d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z" />
@@ -463,7 +463,11 @@
 
         // Desktop cursor-following directional arrow across full gallery width (including outside image sides)
         galleryWrap.addEventListener('mousemove', (e) => {
-          if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+          if (window.innerWidth < 1024 || (window.matchMedia && !window.matchMedia('(pointer: fine)').matches)) {
+            galleryWrap.classList.remove('is-pointer-active');
+            if (cursorArrow) cursorArrow.style.opacity = '0';
+            return;
+          }
           if (e.target.closest('button, a')) {
             galleryWrap.classList.remove('is-pointer-active');
             if (cursorArrow) cursorArrow.style.opacity = '0';
@@ -485,6 +489,13 @@
           galleryWrap.classList.remove('is-pointer-active');
           if (cursorArrow) {
             cursorArrow.style.opacity = '0';
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth < 1024) {
+            galleryWrap.classList.remove('is-pointer-active');
+            if (cursorArrow) cursorArrow.style.opacity = '0';
           }
         });
 
@@ -570,7 +581,11 @@
       }
 
       galleryWrap.addEventListener('mousemove', (e) => {
-        if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+        if (window.innerWidth < 1024 || (window.matchMedia && !window.matchMedia('(pointer: fine)').matches)) {
+          galleryWrap.classList.remove('is-pointer-active');
+          if (cursorArrow) cursorArrow.style.opacity = '0';
+          return;
+        }
         if (e.target.closest('button, a')) {
           galleryWrap.classList.remove('is-pointer-active');
           if (cursorArrow) cursorArrow.style.opacity = '0';
@@ -589,6 +604,13 @@
       galleryWrap.addEventListener('mouseleave', () => {
         galleryWrap.classList.remove('is-pointer-active');
         if (cursorArrow) cursorArrow.style.opacity = '0';
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth < 1024) {
+          galleryWrap.classList.remove('is-pointer-active');
+          if (cursorArrow) cursorArrow.style.opacity = '0';
+        }
       });
 
       galleryWrap.addEventListener('click', (e) => {

@@ -417,12 +417,12 @@
             class="w-full h-auto block select-none pointer-events-none"
           />
 
-          <!-- Touch Fallback Controls -->
+          <!-- Touch Fallback Controls (Mobile & Tablet) -->
           <button
             id="sec4-prev-btn"
             type="button"
             aria-label="Previous illustration pair"
-            class="md:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm"
+            class="lg:hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm"
           >
             <svg class="w-6 h-4 -scale-x-100" viewBox="0 0 264 194" fill="none" aria-hidden="true">
               <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
@@ -432,7 +432,7 @@
             id="sec4-next-btn"
             type="button"
             aria-label="Next illustration pair"
-            class="md:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm"
+            class="lg:hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/85 rounded-full shadow-sm"
           >
             <svg class="w-6 h-4" viewBox="0 0 264 194" fill="none" aria-hidden="true">
               <path fill="#161616" d="M 0 86 L 218 86 C 184 78, 167 48, 161 4 L 186 0 C 191 48, 212 80, 263 86 L 263 108 C 212 114, 191 146, 186 194 L 161 190 C 167 146, 184 116, 218 108 L 0 108 Z"/>
@@ -504,17 +504,17 @@
       aria-label="Great For Desktop showcase"
       class="w-full bg-[#101018] overflow-hidden select-none"
     >
-      <div class="w-full max-w-[1440px] mx-auto aspect-[2000/984] relative overflow-hidden bg-[#101018]">
-        <!-- Top-Left Heading (Bold "Great" + Abel "For Desktop" at measured bounds left 11.3%, top 7.4%) -->
-        <div class="absolute top-[7.4%] left-[11.3%] z-20 pointer-events-none">
+      <div class="w-full max-w-[1440px] mx-auto aspect-[16/11] sm:aspect-[2000/984] relative overflow-hidden bg-[#101018]">
+        <!-- Top-Left Heading (Bold "Great" + Abel "For Desktop" at measured bounds left 11.3%, top 7.4% on sm+) -->
+        <div class="absolute top-[6%] left-[7%] sm:top-[7.4%] sm:left-[11.3%] z-20 pointer-events-none">
           <h2 class="desktop-heading text-left m-0">
-            <span class="block font-sans font-bold text-[clamp(18px,2.75vw,39px)] leading-[1.08] tracking-[-0.015em]">Great</span>
-            <span class="block font-abel font-normal text-[clamp(19px,2.95vw,42px)] leading-[1.12] tracking-[0.01em] mt-[2px]">For Desktop</span>
+            <span class="block font-sans font-bold text-[18px] sm:text-[clamp(18px,2.75vw,39px)] leading-[1.08] tracking-[-0.015em]">Great</span>
+            <span class="block font-abel font-normal text-[19px] sm:text-[clamp(19px,2.95vw,42px)] leading-[1.12] tracking-[0.01em] mt-[2px]">For Desktop</span>
           </h2>
         </div>
 
         <!-- Unified Diagonal Tilted 3-Row White Card Wall (-16.9deg matching 2000x984 reference) -->
-        <div class="absolute left-[50%] top-[51%] -translate-x-1/2 -translate-y-1/2 -rotate-[16.9deg] w-[86%] flex flex-col gap-[clamp(8px,1.25vw,18px)]">
+        <div class="absolute left-[50%] top-[64%] sm:top-[51%] -translate-x-1/2 -translate-y-1/2 -rotate-[16.9deg] w-[90%] sm:w-[86%] flex flex-col gap-[6px] sm:gap-[clamp(8px,1.25vw,18px)]">
 
           <!-- Row 1: 4 White Cards (131, 134, 135, 124) -->
           <div class="grid grid-cols-4 gap-[clamp(8px,1.15vw,17px)] -translate-x-[3%]">
@@ -1209,7 +1209,10 @@
       }
 
       function updateArrowAt(clientX, clientY) {
-        if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+        if (window.innerWidth < 1024 || (window.matchMedia && !window.matchMedia('(pointer: fine)').matches)) {
+          hideArrow();
+          return;
+        }
         const wrapRect = wrap.getBoundingClientRect();
         const insideWrap = clientY >= wrapRect.top && clientY <= wrapRect.bottom && clientX >= wrapRect.left && clientX <= wrapRect.right;
         if (!insideWrap) {
@@ -1252,6 +1255,12 @@
           updateArrowAt(lastX, lastY);
         }
       }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth < 1024) {
+          hideArrow();
+        }
+      });
 
       wrap.addEventListener('click', (e) => {
         if (e.target.closest('button')) return;
