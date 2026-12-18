@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Abel&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,6 +19,7 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
             editorialItalic: ['"Newsreader"', '"Instrument Serif"', 'Georgia', 'serif'],
+            abel: ['"Abel"', 'sans-serif'],
           },
           colors: {
             brand: {
@@ -199,8 +200,18 @@
   </main>
 
   <!-- ==================== STICKY NOTES CATEGORY SHOWCASE ==================== -->
-  <section id="disciplines" class="w-full bg-white py-12 sm:py-20 lg:py-24 border-t border-[#EDEDF0]">
+  <section id="disciplines" class="w-full bg-white py-14 sm:py-20 lg:py-24 border-t border-[#EDEDF0]">
     <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12">
+
+      <!-- Section Pill Subtitle & Title (Center-aligned across Mobile, Tablet & Desktop) -->
+      <div class="w-full max-w-[1240px] mx-auto flex flex-col items-center text-center mb-[60px] sm:mb-[76px] lg:mb-[84px]">
+        <span class="inline-flex items-center justify-center rounded-full border border-[#D1D1D6] px-4 sm:px-6 lg:px-7 py-1 sm:py-1.5 text-[12.5px] sm:text-[17px] lg:text-[18px] font-abel font-normal text-[#FA5D38] tracking-[0.01em] leading-none mb-2.5 sm:mb-3.5">
+          Explore by discipline
+        </span>
+        <h2 class="text-[34px] sm:text-[40px] lg:text-[44px] font-bold tracking-[-0.035em] leading-[1.1] text-[#161616]">
+          Click to play.
+        </h2>
+      </div>
       
       <!-- Mobile View Sticky Notes Interactive Collage (Matches attached 2-row mobile layout) -->
       <div class="block md:hidden relative w-full max-w-[520px] mx-auto select-none">
